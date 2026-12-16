@@ -1,0 +1,7 @@
+<resources>
+    <style name="Base" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#0A84FF</item>
+    </style>
+    <color name="win">#000000</color>
+    <bool name="light">false</bool>
+</resources>
