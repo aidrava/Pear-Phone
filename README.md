@@ -1,5 +1,10 @@
 # Pear Phone
 
+> **Hobby project.** Made for fun and learning, for personal use. It is not a product and nothing here is sold or run as a business.
+> It is not affiliated with, endorsed by or connected to Apple, Google or Samsung. Their names and trademarks belong to them and are only used to describe what the project looks like or works with.
+> Something here is yours and should not be? Please open an issue and it will be removed.
+> The licences in this repository still apply to the code they cover.
+
 iOS-style apps for Android, built for a Samsung Galaxy J6 (Android 10). Each app has its own branch.
 
 | Branch | App | Based on |
@@ -27,5 +32,3 @@ cd Pear-Phone
 `./b` builds an app and installs it on the phone connected through adb. It expects the JDK in `~/.local/share/android-build`; change `JAVA_HOME` in the script if yours is elsewhere.
 
 Some features need root: deleting built-in apps, installing without a prompt, and the custom status bar icons.
-
-Not affiliated with Apple, Google or Samsung.
