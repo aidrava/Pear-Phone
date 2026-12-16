@@ -1,0 +1,2 @@
+old_accessibility=com.micontrolcenter.customnotification/.AppAllService.Service_Control
+old_home=com.micontrolcenter.customnotification/.HomeActivity

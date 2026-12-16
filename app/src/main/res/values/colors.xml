@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">@color/e_accent_light</color>
+
+    <color name="app_label_color">#ffffff</color>
+    <color name="dockColor">#4D000000</color>
+    <color name="dot_off_color">#88FFFFFF</color>
+    <color name="dot_on_color">#FFFFFF</color>
+
+    <color name="app_label_color_dark">#bd000000</color>
+    <color name="dot_off_color_dark">#33000000</color>
+    <color name="dot_on_color_dark">#000000</color>
+
+    <color name="transparent_white">#afff</color>
+
+    <color name="text_shadow_opaque">#3f000000</color>
+
+    <color name="dark_grey">#66000000</color>
+    <color name="dark_grey_44">#44000000</color>
+
+    <color name="list_selector_focused">#cc33b5e5</color>
+    <color name="list_selector_activated">#4d33b5e5</color>
+    <color name="white">#FFFFFF</color>
+    <color name="color_blue">@color/colorAccent</color>
+
+    <color name="widget_background_color">#1F000000</color>
+    <color name="search_widget_background_color">#1F000000</color>
+
+    <color name="on_surface_high_emphasis">@color/e_primary_text_color_dark</color>
+    <color name="on_surface_medium_emphasis">@color/e_secondary_text_color_dark</color>
+    <color name="folder_preview_background_color">#1A202020</color>
+    <color name="dock_background_color">#26ffffff</color>
+
+    <color name="accent_color">@color/colorAccent</color>
+</resources>
