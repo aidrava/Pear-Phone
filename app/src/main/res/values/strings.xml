@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Journal</string>
+    <string-array name="prompts">
+        <item>What made you smile today?</item>
+        <item>Describe a small moment you want to remember.</item>
+        <item>What are you grateful for right now?</item>
+        <item>What is weighing on your mind?</item>
+        <item>Who did you talk to today, and how did it feel?</item>
+        <item>What did you learn this week?</item>
+        <item>What would make tomorrow great?</item>
+        <item>Describe your day in three words, then explain.</item>
+        <item>What is something you are proud of lately?</item>
+        <item>Where did you feel most like yourself today?</item>
+        <item>What did you eat today that you enjoyed?</item>
+        <item>What is a worry you can let go of?</item>
+        <item>Write about a place that feels like home.</item>
+        <item>What surprised you today?</item>
+        <item>Who do you want to thank, and why?</item>
+        <item>What does your ideal weekend look like?</item>
+        <item>What challenged you, and how did you respond?</item>
+        <item>Which song matches your mood right now?</item>
+        <item>What are you looking forward to?</item>
+        <item>What habit would you like to build?</item>
+        <item>Describe the weather and how it shaped your day.</item>
+        <item>What is a memory that makes you feel warm?</item>
+        <item>What did you do today just for yourself?</item>
+        <item>What advice would you give your past self?</item>
+        <item>What is something new you tried recently?</item>
+        <item>How is your body feeling, and what does it need?</item>
+        <item>What is a goal you are quietly working toward?</item>
+        <item>Who inspires you, and what do you admire in them?</item>
+        <item>What is one thing you would change about today?</item>
+        <item>Describe something beautiful you noticed.</item>
+        <item>What do you need more of in your life?</item>
+        <item>What do you need less of?</item>
+        <item>What made you laugh recently?</item>
+        <item>What would you tell a friend feeling the way you do?</item>
+        <item>What does rest look like for you?</item>
+        <item>What is something you are curious about?</item>
+        <item>What is a small win from today?</item>
+        <item>Where would you travel if you could leave tomorrow?</item>
+        <item>What are you holding onto that you could forgive?</item>
+        <item>How do you want to feel by the end of this week?</item>
+    </string-array>
+</resources>
