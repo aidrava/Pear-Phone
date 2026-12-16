@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <application android:label="Pear Apps" android:icon="@mipmap/ic_clock" android:allowBackup="false" android:theme="@style/App">
+        <activity android:name=".CalculatorActivity" android:label="Calculator" android:icon="@mipmap/ic_calculator" android:exported="true" android:launchMode="singleTop" android:taskAffinity="xyz.pearos.apps.calculator"
+            android:windowSoftInputMode="adjustResize" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="android.intent.category.APP_CALCULATOR" /></intent-filter>
+        </activity>
+        <activity android:name=".ClockActivity" android:label="Clock" android:icon="@mipmap/ic_clock" android:exported="true" android:launchMode="singleTop" android:taskAffinity="xyz.pearos.apps.clock"
+            android:windowSoftInputMode="adjustResize" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".NotesActivity" android:label="Notes" android:icon="@mipmap/ic_notes" android:exported="true" android:launchMode="singleTop" android:taskAffinity="xyz.pearos.apps.notes"
+            android:windowSoftInputMode="adjustResize" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".RemindersActivity" android:label="Reminders" android:icon="@mipmap/ic_reminders" android:exported="true" android:launchMode="singleTop" android:taskAffinity="xyz.pearos.apps.reminders"
+            android:windowSoftInputMode="adjustResize" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".WeatherActivity" android:label="Weather" android:icon="@mipmap/ic_weather" android:exported="true" android:launchMode="singleTop" android:taskAffinity="xyz.pearos.apps.weather"
+            android:windowSoftInputMode="adjustResize" android:theme="@style/App.Dark" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".ClockApiActivity" android:label="Clock" android:icon="@mipmap/ic_clock" android:exported="true" android:permission="com.android.alarm.permission.SET_ALARM"
+            android:taskAffinity="xyz.pearos.apps.clockapi" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter><action android:name="android.intent.action.SET_ALARM" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.SHOW_ALARMS" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.SET_TIMER" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.SHOW_TIMERS" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity>
+        <activity android:name=".RingActivity" android:label="Clock" android:icon="@mipmap/ic_clock" android:exported="false" android:directBootAware="true" android:launchMode="singleInstance" android:excludeFromRecents="true"
+            android:taskAffinity="xyz.pearos.apps.ring" android:theme="@style/App.Dark" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection" />
+        <service android:name=".RingService" android:exported="false" android:directBootAware="true" />
+        <receiver android:name=".AlarmReceiver" android:exported="false" android:directBootAware="true" />
+        <receiver android:name=".ReminderReceiver" android:exported="false" />
+        <receiver android:name=".BootReceiver" android:exported="true" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
