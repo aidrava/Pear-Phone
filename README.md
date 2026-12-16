@@ -1,3 +1,10 @@
+Modified for Pear Phone in December 2026; the original README follows.
+
+> **Hobby project.** Made for fun and learning, for personal use. It is not a product and nothing here is sold or run as a business.
+> It is not affiliated with, endorsed by or connected to Apple, Google or Samsung. Their names and trademarks belong to them and are only used to describe what the project looks like or works with.
+> Something here is yours and should not be? Please open an issue and it will be removed.
+> The licences in this repository still apply to the code they cover.
+
 # HeliBoard
 HeliBoard is a privacy-conscious and customizable open-source keyboard, based on AOSP / OpenBoard.
 Does not use internet permission, and thus is 100% offline.
