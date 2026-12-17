@@ -1,0 +1,19 @@
+# branch	source folder	app = icon and picture name:App name, comma separated	what it does	forked from (name|link|licence|author) or empty	parts used
+launcher	PearLauncher	launcher:Pear Launcher	Home screen, lock screen, Control Centre, App Library	BlissLauncher|https://gitlab.e.foundation/e/os/BlissLauncher|GPL-3.0|the e Foundation	
+phone	PearPhone	phone:Phone	Calls, recents, contacts, voicemail		libphonenumber (Apache-2.0)
+messages	PearMessages	messages:Messages	SMS and MMS		android-smsmms (Apache-2.0)
+contacts	PearContacts	contacts:Contacts	Contacts, My Card, vCard sharing		
+calendar	PearCalendar	calendar:Calendar	Year, month, day and list views, repeating events, alerts		
+browser	PearBrowser	browser:Pear Browser	Web browser with tabs, reading list, reader view and ad blocking		Readability (Apache-2.0), AndroidX Media3 (Apache-2.0)
+camera	PearCamera	camera:Camera	Photo and video, filters, adjustments, guides		AndroidX CameraX (Apache-2.0)
+journal	PearJournal	journal:Journal	Journal with photos		
+files	PearFiles	files:Files	File manager with previews, zip and Recently Deleted		
+memos	PearMemos	memos:Voice Memos	Voice recorder with trimming		
+compass	PearCompass	compass:Compass	Compass and level		
+utilities	PearApps	photos:Photos,weather:Weather,clock:Clock,calculator:Calculator,notes:Notes,reminders:Reminders	Six small apps in one APK		Weather data: Open-Meteo
+settings	PearSettings	settings:Settings	Settings, icon sets, Hide Apps, Delete App, Remove Bloatware		
+app-store	PearStore	app-store:Pear Store	App store client for Google Play	Aurora Store|https://gitlab.com/AuroraOSS/AuroraStore|GPL-3.0-or-later|Aurora OSS	
+keyboard	PearKeyboard	keyboard:Pear Keyboard	Keyboard, English and Hindi	HeliBoard|https://github.com/HeliBorg/HeliBoard|GPL-3.0|Helium314 and contributors	
+podcasts	skins/podcasts	podcasts:Podcasts	Podcast player	AntennaPod|https://github.com/AntennaPod/AntennaPod|GPL-3.0|the AntennaPod contributors	
+books	skins/books	books:Books	E-book and PDF reader with a free book store	Librera Reader|https://github.com/foobnix/LibreraReader|GPL-3.0|foobnix	
+measure	skins/measure	measure:Measure	Ruler and level	Bubble|https://github.com/woheller69/Level|GPL-3.0-or-later|woheller69	
