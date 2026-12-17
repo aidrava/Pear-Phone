@@ -16,4 +16,8 @@ android {
     }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
-dependencies { testImplementation("junit:junit:4.13.2") }
+dependencies {
+    implementation("androidx.viewpager:viewpager:1.0.0")
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+    testImplementation("junit:junit:4.13.2")
+}

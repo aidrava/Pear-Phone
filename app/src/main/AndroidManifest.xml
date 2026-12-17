@@ -8,7 +8,9 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
-    <application android:label="Pear Apps" android:icon="@mipmap/ic_clock" android:allowBackup="false" android:theme="@style/App">
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <application android:requestLegacyExternalStorage="true" android:label="Pear Apps" android:icon="@mipmap/ic_clock" android:allowBackup="false" android:theme="@style/App">
         <activity android:name=".CalculatorActivity" android:label="Calculator" android:icon="@mipmap/ic_calculator" android:exported="true" android:launchMode="singleTop" android:taskAffinity="xyz.pearos.apps.calculator"
             android:windowSoftInputMode="adjustResize" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="android.intent.category.APP_CALCULATOR" /></intent-filter>
@@ -38,6 +40,21 @@
         </activity>
         <activity android:name=".RingActivity" android:label="Clock" android:icon="@mipmap/ic_clock" android:exported="false" android:directBootAware="true" android:launchMode="singleInstance" android:excludeFromRecents="true"
             android:taskAffinity="xyz.pearos.apps.ring" android:theme="@style/App.Dark" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection" />
+        <activity android:name=".PhotosActivity" android:label="Photos" android:icon="@mipmap/ic_photos" android:exported="true" android:launchMode="singleTop" android:taskAffinity="xyz.pearos.apps.photos"
+            android:windowSoftInputMode="adjustResize" android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="android.intent.category.APP_GALLERY" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="vnd.android.cursor.dir/image" /><data android:mimeType="vnd.android.cursor.dir/video" /></intent-filter>
+        </activity>
+        <activity android:name=".PhotoOpenActivity" android:label="Photos" android:icon="@mipmap/ic_photos" android:exported="true" android:taskAffinity="" android:excludeFromRecents="true"
+            android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.VIEW" /><action android:name="com.android.camera.action.REVIEW" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="image/*" /><data android:mimeType="video/*" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.PICK" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="image/*" /><data android:mimeType="video/*" /><data android:mimeType="vnd.android.cursor.dir/image" /><data android:mimeType="vnd.android.cursor.dir/video" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.GET_CONTENT" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.OPENABLE" /><data android:mimeType="image/*" /><data android:mimeType="video/*" /></intent-filter>
+        </activity>
+        <receiver android:name=".WeatherWidget" android:label="Weather" android:icon="@mipmap/ic_weather" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_weather" />
+        </receiver>
         <service android:name=".RingService" android:exported="false" android:directBootAware="true" />
         <receiver android:name=".AlarmReceiver" android:exported="false" android:directBootAware="true" />
         <receiver android:name=".ReminderReceiver" android:exported="false" />

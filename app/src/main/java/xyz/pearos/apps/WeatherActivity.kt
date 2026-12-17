@@ -29,6 +29,7 @@ class WeatherActivity : Base() {
     override fun home(): Screen = PlacesScreen(this)
     private val pool = Executors.newFixedThreadPool(2); val h = Handler(Looper.getMainLooper())
     override fun onCreate(s: Bundle?) { super.onCreate(s); val l = Weather.places(this); if (l.isNotEmpty()) push(WxScreen(this, l.find { it.key == Weather.prefs(this).getString("last", "") } ?: l[0]), false) }
+    override fun onPause() { super.onPause(); runCatching { WeatherWidget.draw(this) } }
     override fun onDestroy() { pool.shutdownNow(); stopFix(); super.onDestroy() }
 
     /** Runs [job] off the main thread and reports back on it. */
