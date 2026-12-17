@@ -1,4 +1,16 @@
-# Pear Phone: messages
+<img src="pear/messages-icon.png" width="96" alt="Messages">
+
+# Messages
+
+SMS and MMS.
+
+Uses: android-smsmms (Apache-2.0).
+
+## Screenshots
+
+<table><tr>
+<td align="center"><img src="pear/messages.png" width="220" alt="Messages screenshot"></td>
+</tr></table>
 
 > **Hobby project.** Made for fun and learning, for personal use. It is not a product and nothing here is sold or run as a business.
 > It is not affiliated with, endorsed by or connected to Apple, Google or Samsung. Their names and trademarks belong to them and are only used to describe what the project looks like or works with.
