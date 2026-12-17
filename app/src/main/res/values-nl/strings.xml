@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="name">Bubble</string>
+    <string name="reset">Reset</string>
+    <string name="not_supported">Oriëntatie wordt niet ondersteund</string>
+    <string name="calibrate">Calibreren</string>
+    <string name="calibrate_info">Druk op MENU voor calibratie</string>
+    <string name="calibrate_title">Calibreer uw telefoon</string>
+    <string name="calibrate_message">Plaats de zijkant van de telefoon die u wilt kalibreren op een vlak horizontaal oppervlak en druk op Calibreren</string>
+    <string name="calibrate_saved">Nieuwe calibratie opgeslagen !</string>
+    <string name="calibrate_failed">Calibratie mislukt !</string>
+    <string name="calibrate_restored">Oorspronkelijke calibratie hersteld !</string>
+    <string name="preferences">Opties</string>
+    <string name="preference_show_angle">Toon Hoek</string>
+    <string name="preference_show_angle_summary">Geef de waarde(s) van de hoek weer</string>
+    <string name="preference_display_type">Weergave type</string>
+    <string name="preference_sound">Geluidseffecten</string>
+    <string name="preference_sound_summary">Speel geluid af als het toestel horizontaal ligt</string>
+    <string name="preference_lock">Vergrendeling</string>
+    <string name="preference_lock_summary">Sta oriëntatie-niveau vergrendeling toe</string>
+    <string name="preference_viscosity">Viscositeit</string>
+    <string name="angle">Hoek</string>
+    <string name="lock_info">tik hier om de hoek te vergrendelan</string>
+    <string name="inclination">Helling</string>
+    <string name="angle_summary">Hoek in graden</string>
+    <string name="inclination_summary">Helling in procenten\n100&#37; &#126; 45°</string>
+    <string name="viscosity_low">Laag</string>
+    <string name="viscosity_medium">Middelmatig</string>
+    <string name="viscosity_high">Hoog</string>
+    <string name="viscosity_low_summary">Lage viscositeit\nLuchtbel beweegt snel</string>
+    <string name="viscosity_medium_summary">Middelmatige viscositeit\nLuchtbel beweegt normaal</string>
+    <string name="viscosity_high_summary">Hoge viscositeit\nLuchtbel beweegt traag</string>
+    <string name="toggle_mode">Toggle mode</string>
+</resources>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <org.woheller69.level.view.LevelView
+            android:id="@+id/main_levelView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <org.woheller69.level.view.RulerView
+            android:id="@+id/ruler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:id="@+id/top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:gravity="center_vertical"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp">
+
+            <LinearLayout
+                android:id="@+id/units"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/segments">
+
+                <TextView android:id="@+id/cm" style="@style/Segment" android:text="cm" />
+
+                <TextView android:id="@+id/inch" style="@style/Segment" android:text="inch" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/more"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/round"
+                android:contentDescription="@string/settings"
+                android:padding="8dp"
+                android:src="@drawable/f7_ellipsis" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/calib"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="88dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/panel"
+            android:clickable="true"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/calibrate_ruler"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/calibrate_ruler_message"
+                android:textColor="@color/secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/coarse"
+                android:textColor="@color/white"
+                android:textSize="13sp" />
+
+            <SeekBar android:id="@+id/coarse" style="@style/Slider" android:max="6000" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/fine"
+                android:textColor="@color/white"
+                android:textSize="13sp" />
+
+            <SeekBar android:id="@+id/fine" style="@style/Slider" android:max="200" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp">
+
+                <TextView
+                    android:id="@+id/calib_reset"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="@string/reset"
+                    android:textColor="@color/red"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/calib_done"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical|end"
+                    android:text="@string/done"
+                    android:textColor="@color/accent"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:background="@color/hairline" />
+
+    <LinearLayout
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false">
+
+        <TextView android:id="@+id/tab_measure" style="@style/Tab" android:drawableTop="@drawable/tab_ruler" android:text="Measure" />
+
+        <TextView android:id="@+id/tab_level" style="@style/Tab" android:drawableTop="@drawable/tab_level" android:text="Level" />
+    </LinearLayout>
+</LinearLayout>

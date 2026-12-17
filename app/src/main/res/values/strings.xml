@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reset">Reset</string>
+    <string name="not_supported">Orientation not supported</string>
+    <string name="calibrate">Calibrate</string>
+    <string name="app_name" translatable="false">Measure</string>
+    <string name="done">Done</string>
+    <string name="settings">Settings</string>
+    <string name="coarse">Coarse</string>
+    <string name="fine">Fine</string>
+    <string name="calibrate_title">Calibrate Level</string>
+    <string name="calibrate_message">Put the back or any side of the phone on a surface that is perfectly level, then tap Calibrate. Each side is calibrated separately.</string>
+    <string name="calibrate_saved">Calibrated</string>
+    <string name="calibrate_failed">Could Not Calibrate</string>
+    <string name="calibrate_restored">Calibration Reset</string>
+    <string name="calibrate_ruler">Calibrate Ruler</string>
+    <string name="calibrate_ruler_message">Hold a real ruler against the left edge and move the sliders until the marks match.</string>
+</resources>

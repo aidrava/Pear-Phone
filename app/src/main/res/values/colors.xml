@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="accent">#FF0A84FF</color>
+    <color name="card">#FF1C1C1E</color>
+    <color name="secondary">#FF8D8D93</color>
+    <color name="hairline">#FF38383A</color>
+    <color name="red">#FFFF453A</color>
+    <color name="green">#FF30D158</color>
+</resources>
