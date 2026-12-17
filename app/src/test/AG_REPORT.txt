@@ -1,0 +1,2 @@
+No bugs found in UScript for the tested matching, metadata, and exclusion rules.
+Tests were not executed because gradle is disallowed by task constraints.
