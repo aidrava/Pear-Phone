@@ -30,13 +30,10 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.abs
 
+/** Flat round button; yellow glyph while its feature is on. */
 class GlassButton(c: Context, icon: Int?) : ImageView(c) {
-    private val gp = GlassPainter(c.resources.displayMetrics.density).apply { tint = 0x80303034.toInt() }
-    init { icon?.let { setImageResource(it) }; setColorFilter(Color.WHITE); scaleType = ScaleType.CENTER; setWillNotDraw(false) }
-    override fun onDraw(c: Canvas) {
-        gp.draw(c, RectF(0f, 0f, width.toFloat(), height.toFloat()), height / 2f)
-        super.onDraw(c)
-    }
+    init { icon?.let { setImageResource(it) }; setColorFilter(Color.WHITE); scaleType = ScaleType.CENTER; background = round(0x66303034, 99f * resources.displayMetrics.density) }
+    var lit = false; set(v) { field = v; setColorFilter(if (v) YEL else Color.WHITE) }
 }
 
 class Shutter(c: Context) : View(c) {
@@ -63,8 +60,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var thumb: ImageView
     private lateinit var modes: List<TextView>
     private lateinit var flashBtn: GlassButton
-    private lateinit var guideLbl: TextView
-    private lateinit var panel: View
+    private lateinit var panel: LookPanel; private lateinit var mrow: View
+    private lateinit var offChips: LinearLayout; private lateinit var gBtn: GlassButton; private lateinit var tBtn: GlassButton
+    private lateinit var hist: Histogram; private lateinit var zooms: List<TextView>; private lateinit var recTime: TextView
     private lateinit var focus: View
     private lateinit var expo: SeekBar
     private lateinit var lockLbl: TextView
@@ -86,6 +84,14 @@ class MainActivity : AppCompatActivity() {
     private var front = false
     private var flash = 0
     private val fx = GlEffect()
+    private val wbNames = listOf("Auto", "Daylight", "Cloudy", "Shade", "Tungsten", "Fluorescent")
+    private val wbModes = intArrayOf(1, 5, 6, 8, 2, 3)
+    private val small = Bitmap.createBitmap(72, 96, Bitmap.Config.ARGB_8888)
+    private val tex get() = pv.getChildAt(0) as? TextureView
+    private val meter = object : Runnable { override fun run() { if (Params.histogram) tex?.takeIf { it.isAvailable }?.let { hist.feed(it.getBitmap(small)) }; ui.postDelayed(this, 300) } }
+    override fun onStart() { super.onStart(); if (Params.scratch) { Params.scratch = false; Params.load(this); status(); guide.invalidate() }; ui.post(meter) }
+    override fun onStop() { super.onStop(); ui.removeCallbacks(meter) }
+    override fun onBackPressed() { if (panel.visibility == View.VISIBLE) sheet(-1) else super.onBackPressed() }
     private var lastUri: Uri? = null
     private val flashIcons = listOf(R.drawable.ic_flash_off, R.drawable.ic_flash_auto, R.drawable.ic_flash_on)
 
@@ -118,11 +124,7 @@ class MainActivity : AppCompatActivity() {
         }, ContextCompat.getMainExecutor(this)) }
     }
 
-    private fun txt(s: String, sp: Float = 13f, col: Int = Color.WHITE) = TextView(this).apply {
-        text = s; setTextSize(TypedValue.COMPLEX_UNIT_SP, sp); setTextColor(col); typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL); gravity = Gravity.CENTER
-    }
-
-    private fun chip(f: () -> Unit) = txt("").apply { setPadding(dp(12), dp(5), dp(12), dp(5)); background = GradientDrawable().apply { setColor(0x80000000.toInt()); cornerRadius = dp(14).toFloat() }; setOnClickListener { f() } }
+    private fun chip(f: () -> Unit) = txt("", 12f).apply { setPadding(dp(12), dp(5), dp(12), dp(5)); background = GradientDrawable().apply { setColor(0x80000000.toInt()); cornerRadius = dp(14).toFloat() }; setOnClickListener { f() } }
 
     @SuppressLint("ClickableViewAccessibility")
     private fun buildUi() {
@@ -133,7 +135,7 @@ class MainActivity : AppCompatActivity() {
         pv = PreviewView(this).apply { implementationMode = PreviewView.ImplementationMode.COMPATIBLE; scaleType = PreviewView.ScaleType.FILL_CENTER }
         frame.addView(pv, -1, -1)
         guide = GuideView(this); frame.addView(guide, -1, -1)
-        focus = View(this).apply { visibility = View.GONE; background = GradientDrawable().apply { setStroke(dp(2), 0xFFFFD60A.toInt()); cornerRadius = dp(4).toFloat() } }
+        focus = View(this).apply { visibility = View.GONE; background = GradientDrawable().apply { setStroke(dp(2), YEL); cornerRadius = dp(4).toFloat() } }
         frame.addView(focus, dp(70), dp(70))
         expo = SeekBar(this).apply { visibility = View.GONE
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -141,9 +143,9 @@ class MainActivity : AppCompatActivity() {
                 override fun onStartTrackingTouch(s: SeekBar) {}
                 override fun onStopTrackingTouch(s: SeekBar) {}
             }) }
-        frame.addView(expo, FrameLayout.LayoutParams(dp(220), -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(16) })
-        lockLbl = txt("AE/AF LOCK", 12f, 0xFFFFD60A.toInt()).apply { visibility = View.GONE; setPadding(dp(10), dp(4), dp(10), dp(4)); background = GradientDrawable().apply { setColor(0x80000000.toInt()); cornerRadius = dp(10).toFloat() } }
-        frame.addView(lockLbl, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(56) })
+        frame.addView(expo, FrameLayout.LayoutParams(dp(220), -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(58) })
+        lockLbl = txt("AE/AF LOCK", 12f, YEL).apply { visibility = View.GONE; setPadding(dp(10), dp(4), dp(10), dp(4)); background = GradientDrawable().apply { setColor(0x80000000.toInt()); cornerRadius = dp(10).toFloat() } }
+        frame.addView(lockLbl, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(92) })
         count = txt("", 80f).apply { visibility = View.GONE }
         frame.addView(count, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
         chipTimer = chip { timer = when (timer) { 0 -> 3; 3 -> 10; else -> 0 }; updateChips() }
@@ -163,28 +165,23 @@ class MainActivity : AppCompatActivity() {
         frame.setOnTouchListener { _, e -> sg.onTouchEvent(e); if (!sg.isInProgress) gd.onTouchEvent(e); true }
         // top bar
         flashBtn = GlassButton(this, flashIcons[0]).also { it.click { flash = (flash + 1) % 3; applyFlash() } }
-        val gBtn = GlassButton(this, R.drawable.ic_grid_on).also { it.click { setGuide((Params.guide + 1) % GuideView.NAMES.size) } }
-        val tBtn = GlassButton(this, R.drawable.ic_tune).also { it.click { panel.visibility = if (panel.visibility == View.VISIBLE) View.GONE else View.VISIBLE } }
+        gBtn = GlassButton(this, R.drawable.ic_grid_on).also { it.contentDescription = "Guides"; it.click { sheet(2) } }
+        tBtn = GlassButton(this, R.drawable.ic_tune).also { it.contentDescription = "Filters and adjustments"; it.click { sheet(if (panel.tab == 2) 0 else panel.tab) } }
+        flashBtn.contentDescription = "Flash"
         val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), 0, dp(16), 0) }
-        guideLbl = txt("", 13f, 0xFFFFD60A.toInt())
-        val pill = FrameLayout(this).apply {
-            background = GradientDrawable().apply { setColor(0x66303034); cornerRadius = dp(18).toFloat() }
-            addView(guideLbl, -1, -1)
-            var x0 = 0f; var moved = false
-            setOnTouchListener { _, e -> when (e.action) {
-                MotionEvent.ACTION_DOWN -> { x0 = e.x; moved = false }
-                MotionEvent.ACTION_MOVE -> if (!moved && abs(e.x - x0) > dp(30)) { moved = true; val n = GuideView.NAMES.size; setGuide((Params.guide + (if (e.x > x0) -1 else 1) + n) % n) }
-                MotionEvent.ACTION_UP -> if (!moved) { if (Params.guide == 3) { Params.guideRot = (Params.guideRot + 1) % 4; Params.save(); guide.invalidate() } else setGuide((Params.guide + 1) % GuideView.NAMES.size) }
-            }; true }
-        }
-        top.addView(flashBtn, dp(40), dp(40)); top.addView(gBtn, dp(40), dp(40)).also { (gBtn.layoutParams as LinearLayout.LayoutParams).leftMargin = dp(8) }
-        top.addView(pill, LinearLayout.LayoutParams(0, dp(36), 1f).apply { leftMargin = dp(8); rightMargin = dp(8) })
-        top.addView(tBtn, dp(40), dp(40))
+        offChips = LinearLayout(this).apply { gravity = Gravity.CENTER }
+        top.addView(flashBtn, dp(40), dp(40)); top.addView(offChips, LinearLayout.LayoutParams(0, dp(40), 1f).apply { leftMargin = dp(6); rightMargin = dp(6) })
+        top.addView(gBtn, dp(40), dp(40)); top.addView(tBtn, LinearLayout.LayoutParams(dp(40), dp(40)).apply { leftMargin = dp(10) })
         root.addView(top, FrameLayout.LayoutParams(-1, dp(56), Gravity.TOP).apply { topMargin = dp(4) })
-        panel = AdjustPanel(this, AdjustPanel.params(true), listOf("Edit photo" to { openEditor(null) }, "Samsung camera + guides" to { launchStock() })) { onAdjust() }.apply { visibility = View.GONE }
-        root.addView(panel, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { bottomMargin = dp(210); leftMargin = dp(8); rightMargin = dp(8) })
+        hist = Histogram(this); frame.addView(hist, FrameLayout.LayoutParams(dp(92), dp(48), Gravity.TOP or Gravity.END).apply { topMargin = dp(44); rightMargin = dp(10) })
+        recTime = txt("", 15f, bold = true).apply { visibility = View.GONE; fontFeatureSettings = "tnum"; setPadding(dp(10), dp(5), dp(10), dp(5)); background = round(0xFFFF3B30.toInt(), dp(6).toFloat()) }
+        frame.addView(recTime, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(10) })
+        zooms = listOf(1f, 2f, 4f).map { z -> txt("", 12f, bold = true).apply { gravity = Gravity.CENTER; tag = z; setOnClickListener { camera?.cameraControl?.setZoomRatio(z) } } }
+        frame.addView(LinearLayout(this).apply { gravity = Gravity.CENTER; zooms.forEach { addView(it, LinearLayout.LayoutParams(dp(36), dp(36)).apply { setMargins(dp(4), 0, dp(4), 0) }) } }, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(12) })
+        panel = LookPanel(this, listOf(LookPanel.filters(::sample), LookPanel.adjust, LookPanel.guides, pro), true) { onAdjust() }.apply { visibility = View.GONE; onClose = { sheet(-1) } }
+        root.addView(panel, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { bottomMargin = dp(142); leftMargin = dp(8); rightMargin = dp(8) })
         modes = listOf("VIDEO", "PHOTO", "SQUARE").mapIndexed { i, s -> txt(s).apply { setPadding(dp(14), dp(8), dp(14), dp(8)); setOnClickListener { setMode(i) } } }
-        val mrow = LinearLayout(this).apply { gravity = Gravity.CENTER; modes.forEach { addView(it) } }
+        mrow = LinearLayout(this).apply { gravity = Gravity.CENTER; modes.forEach { addView(it) } }
         root.addView(mrow, FrameLayout.LayoutParams(-1, dp(40), Gravity.BOTTOM).apply { bottomMargin = dp(150) })
         shutter = Shutter(this).apply { setOnTouchListener { v, e -> when (e.action) { MotionEvent.ACTION_DOWN -> Motion.press(v); MotionEvent.ACTION_UP -> { Motion.release(v); shoot() }; MotionEvent.ACTION_CANCEL -> Motion.release(v) }; true } }
         root.addView(shutter, FrameLayout.LayoutParams(dp(72), dp(72), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(60) })
@@ -195,12 +192,44 @@ class MainActivity : AppCompatActivity() {
         root.addView(thumb, FrameLayout.LayoutParams(dp(52), dp(52), Gravity.BOTTOM or Gravity.START).apply { bottomMargin = dp(70); leftMargin = dp(32) })
         val flip = GlassButton(this, R.drawable.ic_flip_camera_ios).also { it.click { front = !front; bind() } }
         root.addView(flip, FrameLayout.LayoutParams(dp(52), dp(52), Gravity.BOTTOM or Gravity.END).apply { bottomMargin = dp(70); rightMargin = dp(32) })
-        setGuide(Params.guide, false); updateModes(); updateChips()
+        status(); updateModes(); updateChips()
     }
 
     private fun View.click(f: () -> Unit) { setOnClickListener { f() }; setOnTouchListener { v, e -> when (e.action) { MotionEvent.ACTION_DOWN -> Motion.press(v); MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> Motion.release(v) }; false } }
-    private fun setGuide(g: Int, save: Boolean = true) { Params.guide = g; if (save) Params.save(); guideLbl.text = "Guide: " + GuideView.NAMES[g] + if (g == 3) "  (tap: rotate)" else ""; guide.invalidate() }
-    private fun onAdjust() { guide.invalidate(); if (fxOn == (!Params.identity && !(mode != 0 && extIdx > 0)) || mode == 0) return; bind() }
+    /** Opens page [i] of the sheet; the same button, or -1, closes it. */
+    private fun sheet(i: Int) {
+        val shut = i < 0 || panel.visibility == View.VISIBLE && (panel.tab == i)
+        if (shut) { panel.animate().translationY(dp(60).toFloat()).alpha(0f).setDuration(180).withEndAction { panel.visibility = View.GONE }.start(); mrow.visibility = View.VISIBLE; return }
+        val was = panel.visibility == View.VISIBLE; panel.animate().cancel(); panel.open(i); panel.visibility = View.VISIBLE; mrow.visibility = View.INVISIBLE
+        if (!was) { panel.alpha = 0f; panel.translationY = dp(60).toFloat() }; panel.animate().translationY(0f).alpha(1f).setDuration(320).setInterpolator(Motion.SMOOTH).withEndAction(null).start()
+    }
+    private fun sample(f: (Bitmap) -> Unit) { if (fxOn) return fx.sample(f)
+        val t = tex?.takeIf { it.isAvailable } ?: return; val b = t.getBitmap(160, 160 * t.height / t.width.coerceAtLeast(1)) ?: return; f(if (b.height > 160) Bitmap.createBitmap(b, 0, (b.height - 160) / 2, 160, 160) else b) }
+
+    /** What is on, as chips that switch it off with one tap. */
+    private fun status() {
+        offChips.removeAllViews()
+        fun chip(s: String, off: () -> Unit) = offChips.addView(txt("$s  ✕", 12f, Color.BLACK).apply { contentDescription = "Turn off $s"; ellipsize = android.text.TextUtils.TruncateAt.MIDDLE; setPadding(dp(10), dp(7), dp(10), dp(7)); background = round(YEL, dp(14).toFloat()); setOnClickListener { off(); Params.save(); onAdjust(); if (panel.visibility == View.VISIBLE) panel.open(panel.tab) } }, LinearLayout.LayoutParams(-2, -2).apply { setMargins(dp(3), 0, dp(3), 0) })
+        if (Params.filter != 0) chip(Params.FILTERS[Params.filter].name) { Params.filter = 0; Params.strength = 100 }
+        if (Params.adjusted) chip("Edits") { Params.adj.fill(0) }
+        if (Params.guide != 0) chip(GuideView.NAMES[Params.guide].removePrefix("Golden ")) { Params.guide = 0 }
+        gBtn.lit = Params.guide != 0; tBtn.lit = !Params.identity; hist.visibility = if (Params.histogram) View.VISIBLE else View.GONE
+    }
+    private fun onAdjust() { status(); guide.invalidate(); if (!Params.identity && !fxOn && recording == null && !(mode != 0 && extIdx > 0)) bind() }
+
+    private val pro = Tab("Camera", { Params.histogram || Params.wb != 0 }, { Params.histogram = false; Params.wb = 0; whiteBalance() }) { p ->
+        ScrollView(this).apply { isVerticalScrollBarEnabled = false; addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL
+            val e = camera?.cameraInfo?.exposureState; val step = e?.exposureCompensationStep?.toFloat() ?: 0f
+            fun gap(v: View) = addView(v, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
+            if (e != null && e.isExposureCompensationSupported) gap(p.dialRow("Exposure", e.exposureCompensationRange.lower, e.exposureCompensationRange.upper, 0, { camera?.cameraInfo?.exposureState?.exposureCompensationIndex ?: 0 }, { "%+.1f EV".format(it * step) }) { camera?.cameraControl?.setExposureCompensationIndex(it) })
+            gap(LookPanel.choice(context, "White Balance", wbNames, Params.wb) { Params.wb = it; whiteBalance(); p.touch() })
+            gap(LookPanel.choice(context, "Histogram", listOf("Off", "On"), if (Params.histogram) 1 else 0) { Params.histogram = it == 1; p.touch() })
+            gap(LookPanel.choice(context, "Video Quality", listOf("HD 720p", "Full HD 1080p"), Params.uhd) { Params.uhd = it; p.touch(); if (mode == 0 && recording == null) bind() })
+            gap(LookPanel.choice(context, "More", listOf("Edit a Photo", "Samsung Camera with Guides"), -1) { if (it == 0) openEditor(null) else launchStock() }) }) }
+    }
+    @androidx.annotation.OptIn(androidx.camera.camera2.interop.ExperimentalCamera2Interop::class)
+    private fun whiteBalance() { camera?.let { androidx.camera.camera2.interop.Camera2CameraControl.from(it.cameraControl).setCaptureRequestOptions(androidx.camera.camera2.interop.CaptureRequestOptions.Builder()
+        .setCaptureRequestOption(android.hardware.camera2.CaptureRequest.CONTROL_AWB_MODE, wbModes[Params.wb]).build()) } }
     private fun setMode(m: Int) { if (recording != null || m == mode) return; mode = m; updateModes(); updateChips(); bind() }
     private fun curAspect() = if (mode == 2) 2 else aspect
     private fun updateChips() {
@@ -211,7 +240,7 @@ class MainActivity : AppCompatActivity() {
         chipTimer.visibility = if (mode == 0) View.GONE else View.VISIBLE
     }
     private fun updateModes() {
-        modes.forEachIndexed { i, t -> t.setTextColor(if (i == mode) 0xFFFFD60A.toInt() else Color.WHITE) }
+        modes.forEachIndexed { i, t -> t.setTextColor(if (i == mode) YEL else Color.WHITE) }
         shutter.video = mode == 0; shutter.invalidate()
         val w = resources.displayMetrics.widthPixels
         frame.layoutParams = (frame.layoutParams as FrameLayout.LayoutParams).apply { height = if (mode == 0) w * 16 / 9 else when (curAspect()) { 0 -> w * 4 / 3; 1 -> w * 16 / 9; else -> w }; topMargin = if (mode != 0 && curAspect() == 2) dp(100) else dp(64) }
@@ -228,8 +257,9 @@ class MainActivity : AppCompatActivity() {
         val g = UseCaseGroup.Builder().setViewPort(ViewPort.Builder(ratio, Surface.ROTATION_0).build()).addUseCase(prev)
         fxOn = false
         if (mode == 0) {
-            videoCapture = VideoCapture.withOutput(Recorder.Builder().setQualitySelector(QualitySelector.from(Quality.FHD, FallbackStrategy.lowerQualityOrHigherThan(Quality.HD))).build())
+            videoCapture = VideoCapture.withOutput(Recorder.Builder().setQualitySelector(QualitySelector.from(if (Params.uhd == 0) Quality.HD else Quality.FHD, FallbackStrategy.lowerQualityOrHigherThan(Quality.HD))).build())
             g.addUseCase(videoCapture!!)
+            if (!Params.identity) { fxOn = true; g.addEffect(Fx(CameraEffect.PREVIEW or CameraEffect.VIDEO_CAPTURE, java.util.concurrent.Executors.newSingleThreadExecutor(), fx)) }
         } else {
             val rs = ResolutionSelector.Builder().setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY).setResolutionStrategy(ResolutionStrategy.HIGHEST_AVAILABLE_STRATEGY).build()
             imageCapture = ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY).setJpegQuality(97).setResolutionSelector(rs).build()
@@ -238,7 +268,10 @@ class MainActivity : AppCompatActivity() {
         }
         try { camera = p.bindToLifecycle(this, sel, g.build()) } catch (e: Exception) { android.util.Log.e("PearCamera", "bind failed: $e"); if (extIdx != 0) { extIdx = 0; updateChips(); bind() }; return }
         flashBtn.visibility = if (camera!!.cameraInfo.hasFlashUnit()) View.VISIBLE else View.INVISIBLE
-        applyFlash()
+        applyFlash(); if (Params.wb != 0) whiteBalance()
+        camera!!.cameraInfo.zoomState.removeObservers(this)
+        camera!!.cameraInfo.zoomState.observe(this) { z -> val near = zooms.last { (it.tag as Float) <= z.zoomRatio + .05f || it === zooms[0] }
+            zooms.forEach { v -> val on = v === near; v.text = if (on) "%.1f×".format(z.zoomRatio).replace(".0×", "×") else "${(v.tag as Float).toInt()}"; v.setTextColor(if (on) YEL else Color.WHITE); v.background = round(0x80000000.toInt(), dp(18).toFloat()) } }
         if (mode != 0) android.util.Log.i("PearCamera", "sensor max JPEG ${maxJpeg()} fx=$fxOn ext=$extMode")
     }
 
@@ -320,7 +353,7 @@ class MainActivity : AppCompatActivity() {
         val o = MediaStoreOutputOptions.Builder(contentResolver, MediaStore.Video.Media.EXTERNAL_CONTENT_URI).setContentValues(cv).build()
         var pr = vc.output.prepareRecording(this, o)
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) pr = pr.withAudioEnabled()
-        recording = pr.start(ContextCompat.getMainExecutor(this)) { if (it is VideoRecordEvent.Finalize) { recording = null; shutter.rec = false; refreshThumb() } }
+        recording = pr.start(ContextCompat.getMainExecutor(this)) { if (it is VideoRecordEvent.Finalize) { recording = null; shutter.rec = false; recTime.visibility = View.GONE; refreshThumb() } else { val t = it.recordingStats.recordedDurationNanos / 1_000_000_000; recTime.text = "%02d:%02d".format(t / 60, t % 60); recTime.visibility = View.VISIBLE } }
         shutter.rec = true
     }
 

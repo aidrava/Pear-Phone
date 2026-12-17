@@ -26,9 +26,9 @@ class GlEffect : SurfaceProcessor {
     private class Pipe(val tex: Int, val st: SurfaceTexture) { val outs = HashMap<SurfaceOutput, EGLSurface>() }
     private val pipes = ArrayList<Pipe>()
     private val tm = FloatArray(16); private val om = FloatArray(16)
-    private val u = FloatArray(5); private val hue = FloatArray(9)
-    private val quad = ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer()
-        .apply { put(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f)).position(0) }
+    private var snap: ((Bitmap) -> Unit)? = null
+    /** One small unfiltered square frame, for the filter previews. */
+    fun sample(f: (Bitmap) -> Unit) { handler.post { snap = f } }
 
     private fun init() {
         if (ctx != EGL14.EGL_NO_CONTEXT) return
@@ -83,19 +83,20 @@ class GlEffect : SurfaceProcessor {
         if (p !in pipes) return
         EGL14.eglMakeCurrent(dpy, pbuf, pbuf, ctx)
         s.updateTexImage(); s.getTransformMatrix(tm)
-        Params.shader(u, hue)
+        val look = Params.look()
+        snap?.let { f -> snap = null
+            val o = p.outs.keys.firstOrNull(); if (o != null) { o.updateTransformMatrix(om, tm); val n = 160; val k = n * maxOf(o.size.width, o.size.height) / minOf(o.size.width, o.size.height); val tall = o.size.height >= o.size.width
+                val es = EGL14.eglCreatePbufferSurface(dpy, cfg, intArrayOf(EGL14.EGL_WIDTH, n, EGL14.EGL_HEIGHT, n, EGL14.EGL_NONE), 0); EGL14.eglMakeCurrent(dpy, es, es, ctx)
+                val w = if (tall) n else k; val h = if (tall) k else n; GLES20.glViewport((n - w) / 2, (n - h) / 2, w, h); paint(prog, Params.look(0, 0, false), om, w, h, 0f)
+                val buf = ByteBuffer.allocateDirect(n * n * 4).order(ByteOrder.nativeOrder()); GLES20.glReadPixels(0, 0, n, n, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, buf)
+                val b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888).apply { copyPixelsFromBuffer(buf) }
+                EGL14.eglMakeCurrent(dpy, pbuf, pbuf, ctx); EGL14.eglDestroySurface(dpy, es)
+                f(Bitmap.createBitmap(b, 0, 0, n, n, android.graphics.Matrix().apply { postScale(1f, -1f) }, false)) } }
         for ((o, es) in p.outs) {
             EGL14.eglMakeCurrent(dpy, es, es, ctx)
             o.updateTransformMatrix(om, tm)
             GLES20.glViewport(0, 0, o.size.width, o.size.height)
-            GLES20.glUseProgram(prog)
-            GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(prog, "m"), 1, false, om, 0)
-            GLES20.glUniform4f(GLES20.glGetUniformLocation(prog, "a"), u[0], u[1], u[2], u[3])
-            GLES20.glUniform1f(GLES20.glGetUniformLocation(prog, "w"), u[4])
-            GLES20.glUniformMatrix3fv(GLES20.glGetUniformLocation(prog, "h"), 1, false, hue, 0)
-            val ap = GLES20.glGetAttribLocation(prog, "p")
-            GLES20.glEnableVertexAttribArray(ap); GLES20.glVertexAttribPointer(ap, 2, GLES20.GL_FLOAT, false, 8, quad)
-            GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
+            paint(prog, look, om, o.size.width, o.size.height, (s.timestamp / 33_000_000 % 97).toFloat())
             EGLExt.eglPresentationTimeANDROID(dpy, es, s.timestamp)
             EGL14.eglSwapBuffers(dpy, es)
         }
@@ -103,17 +104,34 @@ class GlEffect : SurfaceProcessor {
 
     companion object {
         const val VS = "attribute vec2 p;uniform mat4 m;varying vec2 t;varying vec2 q;void main(){gl_Position=vec4(p,0.,1.);q=p;t=(m*vec4(p*.5+.5,0.,1.)).xy;}"
-        const val FS = "#extension GL_OES_EGL_image_external : require\nprecision mediump float;varying vec2 t;varying vec2 q;" +
-            "uniform samplerExternalOES s;uniform vec4 a;uniform float w;uniform mat3 h;" +
-            "void main(){vec3 c=h*texture2D(s,t).rgb+a.x;c=(c-.5)*a.y+.5;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,a.z);" +
-            "c+=vec3(.08,0.,-.08)*w;c*=1.-a.w*smoothstep(.5,1.5,length(q));gl_FragColor=vec4(clamp(c,0.,1.),1.);}"
+        /** [b]: highlights, shadows, fade, tint. [k]: sharpness, grain, split tone, grain seed. */
+        const val FS = "#extension GL_OES_EGL_image_external : require\nprecision highp float;varying vec2 t;varying vec2 q;" +
+            "uniform samplerExternalOES s;uniform vec4 a;uniform vec4 b;uniform vec4 k;uniform float w;uniform mat3 h;uniform vec2 px;" +
+            "float rnd(vec2 n){return fract(sin(dot(n,vec2(12.9898,78.233))+k.w)*43758.5453);}" +
+            "void main(){vec3 o=texture2D(s,t).rgb;" +
+            "if(k.x>0.){vec3 n=(texture2D(s,t+vec2(px.x,0.)).rgb+texture2D(s,t-vec2(px.x,0.)).rgb+texture2D(s,t+vec2(0.,px.y)).rgb+texture2D(s,t-vec2(0.,px.y)).rgb)*.25;o+=(o-n)*k.x*2.5;}" +
+            "vec3 c=h*o+a.x;float g=clamp(dot(c,vec3(.299,.587,.114)),0.,1.);c+=1.7*g*(1.-g)*(b.x*g+b.y*(1.-g));" +
+            "c=(c-.5)*a.y+.5;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,a.z);" +
+            "c+=vec3(.08,0.,-.08)*w+vec3(.05,-.05,.05)*b.w+k.z*mix(vec3(-.07,.02,.07),vec3(.08,.01,-.07),clamp(l,0.,1.));" +
+            "c=mix(c,c*.78+.13,b.z);c*=1.-a.w*smoothstep(.5,1.5,length(q));c+=(rnd(floor(q*520.))-.5)*.2*k.y;gl_FragColor=vec4(clamp(c,0.,1.),1.);}"
+        private val quad = ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer().apply { put(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f)).position(0) }
+
+        /** Draws the bound texture through the shader into the current surface. */
+        fun paint(prog: Int, l: Look, m: FloatArray, w: Int, h: Int, seed: Float) {
+            fun at(n: String) = GLES20.glGetUniformLocation(prog, n)
+            val v = l.v
+            GLES20.glUseProgram(prog); GLES20.glUniformMatrix4fv(at("m"), 1, false, m, 0); GLES20.glUniformMatrix3fv(at("h"), 1, false, l.hue, 0)
+            GLES20.glUniform4f(at("a"), v[0], v[1], v[2], v[3]); GLES20.glUniform1f(at("w"), v[4]); GLES20.glUniform4f(at("b"), v[5], v[6], v[7], v[8]); GLES20.glUniform4f(at("k"), v[9], v[10], v[11], seed)
+            GLES20.glUniform2f(at("px"), 1f / w, 1f / h); val ap = GLES20.glGetAttribLocation(prog, "p")
+            GLES20.glEnableVertexAttribArray(ap); GLES20.glVertexAttribPointer(ap, 2, GLES20.GL_FLOAT, false, 8, quad.duplicate()); GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
+        }
     }
 }
 
 /** Offscreen render of a bitmap through the same shader (sampler2D variant) for the saved photo. */
 object PhotoGl {
     /** Full-resolution pass; downscales only if the bitmap exceeds GL_MAX_TEXTURE_SIZE. Recycles [src]. */
-    fun apply(src0: Bitmap): Bitmap {
+    @Synchronized fun apply(src0: Bitmap, look: Look = Params.look()): Bitmap {
         val mt = IntArray(1)
         var src = src0
         val w0 = src.width; val h0 = src.height
@@ -140,16 +158,8 @@ object PhotoGl {
         GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
         GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, src, 0)
         if (src !== src0) src.recycle(); src0.recycle()
-        val u = FloatArray(5); val hue = FloatArray(9); Params.shader(u, hue)
         val id = FloatArray(16).also { android.opengl.Matrix.setIdentityM(it, 0) }
-        GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(prog, "m"), 1, false, id, 0)
-        GLES20.glUniform4f(GLES20.glGetUniformLocation(prog, "a"), u[0], u[1], u[2], u[3])
-        GLES20.glUniform1f(GLES20.glGetUniformLocation(prog, "w"), u[4])
-        GLES20.glUniformMatrix3fv(GLES20.glGetUniformLocation(prog, "h"), 1, false, hue, 0)
-        val quad = ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer().apply { put(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f)).position(0) }
-        val ap = GLES20.glGetAttribLocation(prog, "p")
-        GLES20.glEnableVertexAttribArray(ap); GLES20.glVertexAttribPointer(ap, 2, GLES20.GL_FLOAT, false, 8, quad)
-        GLES20.glViewport(0, 0, w, h); GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
+        GLES20.glViewport(0, 0, w, h); GlEffect.paint(prog, look, id, w, h, 7f)
         val buf = ByteBuffer.allocateDirect(w * h * 4).order(ByteOrder.nativeOrder())
         GLES20.glReadPixels(0, 0, w, h, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, buf)
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { copyPixelsFromBuffer(buf) }
