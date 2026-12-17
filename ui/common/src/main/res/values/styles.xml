@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.AntennaPod.Dynamic.Light" parent="Theme.Base.AntennaPod.Dynamic.Light">
+        <!-- Room for API dependent attributes -->
+
+        <!-- To make icons visible on API 21-23. Overwritten in API-specific folder -->
+        <item name="android:statusBarColor">@color/grey600</item>
+        <item name="android:navigationBarColor">@color/grey600</item>
+    </style>
+
+    <style name="Theme.Base.AntennaPod.Dynamic.Light" parent="Theme.Material3.DynamicColors.Light">
+        <item name="selectableItemBackground">@drawable/pear_press</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/pear_press_round</item>
+        <item name="android:selectableItemBackground">@drawable/pear_press</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/pear_press_round</item>
+        <item name="homeAsUpIndicator">@drawable/ic_pear_back</item>
+        <item name="actionBarSize">48dp</item>
+        <item name="android:windowBackground">?android:attr/colorBackground</item>
+        <item name="actionOverflowButtonStyle">@style/Pear.Overflow</item>
+        <item name="materialButtonStyle">@style/Pear.Button</item>
+        <item name="materialAlertDialogTheme">@style/Pear.Dialog</item>
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.FilledBox</item>
+        <item name="popupMenuBackground">@drawable/pear_menu</item>
+        <item name="pear_hairline">@color/pear_hairline_light</item>
+        <item name="pear_fill">@color/pear_fill_light</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.AntennaPod.LinearProgressIndicator</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="background_color">@color/background_light</item>
+        <item name="actionBarStyle">@style/Widget.AntennaPod.ActionBar</item>
+        <item name="background_elevated">@color/background_elevated_light</item>
+        <item name="action_icon_color">@color/black</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="seek_background">@color/seek_background_light</item>
+        <item name="dragview_background">@drawable/ic_drag_lighttheme</item>
+        <item name="scrollbar_thumb">@drawable/scrollbar_thumb_light</item>
+        <item name="icon_red">#FF3B30</item>
+        <item name="icon_yellow">#FF9500</item>
+        <item name="icon_green">#34C759</item>
+        <item name="icon_purple">#9933FF</item>
+        <item name="icon_gray">#25365A</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:fitsSystemWindows">false</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="toolbarStyle">@style/Style.AntennaPod.Toolbar</item>
+        <item name="preferenceTheme">@style/AppPreferenceThemeOverlay</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Light" parent="Theme.AntennaPod.Dynamic.Light">
+        <item name="isMaterial3DynamicColorApplied">false</item>
+        <item name="colorPrimary">@color/accent_light</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorAccent">@color/accent_light</item>
+        <item name="colorSecondary">@color/accent_light</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorPrimaryDark">@color/accent_light</item>
+        <item name="colorPrimaryContainer">#F0E0FF</item>
+        <item name="colorOnPrimaryContainer">@color/black</item>
+        <item name="android:colorBackground">@color/background_light</item>
+        <item name="colorSurface">@color/background_light</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="colorOnContainer">@color/black</item>
+        <item name="colorSurfaceVariant">@color/color_surface_variant_light</item>
+        <item name="colorOnSurfaceVariant">@color/text_color_secondary_light</item>
+        <item name="colorSurfaceContainer">#F2F2F7</item>
+        <item name="colorSecondaryContainer">@color/color_secondary_container_light</item>
+        <item name="colorOnSecondaryContainer">@color/black</item>
+        <item name="android:textColorPrimary">@color/black</item>
+        <item name="android:textColorSecondary">@color/text_color_secondary_light</item>
+        <item name="android:textColorTertiary">@color/text_color_secondary_light</item>
+        <item name="colorOutline">@color/text_color_secondary_light</item>
+        <item name="colorOutlineVariant">@color/text_color_secondary_light</item>
+        <item name="colorSurfaceContainerHigh">@color/color_surface_variant_light</item>
+        <item name="colorSurfaceContainerHighest">#E5E5EA</item>
+        <item name="colorSurfaceContainerLow">@color/color_surface_variant_light</item>
+        <item name="colorSurfaceContainerLowest">@color/color_surface_variant_light</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.Dark" parent="Theme.Base.AntennaPod.Dynamic.Dark">
+        <!-- Room for API dependent attributes -->
+    </style>
+
+    <style name="Theme.Base.AntennaPod.Dynamic.Dark" parent="Theme.Material3.DynamicColors.Dark">
+        <item name="selectableItemBackground">@drawable/pear_press</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/pear_press_round</item>
+        <item name="android:selectableItemBackground">@drawable/pear_press</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/pear_press_round</item>
+        <item name="homeAsUpIndicator">@drawable/ic_pear_back</item>
+        <item name="actionBarSize">48dp</item>
+        <item name="android:windowBackground">?android:attr/colorBackground</item>
+        <item name="actionOverflowButtonStyle">@style/Pear.Overflow</item>
+        <item name="materialButtonStyle">@style/Pear.Button</item>
+        <item name="materialAlertDialogTheme">@style/Pear.Dialog</item>
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.FilledBox</item>
+        <item name="popupMenuBackground">@drawable/pear_menu</item>
+        <item name="pear_hairline">@color/pear_hairline_dark</item>
+        <item name="pear_fill">@color/pear_fill_dark</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.AntennaPod.LinearProgressIndicator</item>
+        <item name="background_color">@color/background_darktheme</item>
+        <item name="background_elevated">@color/background_elevated_darktheme</item>
+        <item name="action_icon_color">@color/white</item>
+        <item name="actionBarStyle">@style/Widget.AntennaPod.ActionBar</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="seek_background">@color/seek_background_dark</item>
+        <item name="dragview_background">@drawable/ic_drag_darktheme</item>
+        <item name="scrollbar_thumb">@drawable/scrollbar_thumb_dark</item>
+        <item name="icon_red">#FF3B30</item>
+        <item name="icon_yellow">#FF9500</item>
+        <item name="icon_green">#34C759</item>
+        <item name="icon_purple">#BF5AF2</item>
+        <item name="icon_gray">#CDD9E4</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:fitsSystemWindows">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="toolbarStyle">@style/Style.AntennaPod.Toolbar</item>
+        <item name="preferenceTheme">@style/AppPreferenceThemeOverlay</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dark" parent="Theme.AntennaPod.Dynamic.Dark">
+        <item name="isMaterial3DynamicColorApplied">false</item>
+        <item name="colorPrimary">@color/accent_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorAccent">@color/accent_dark</item>
+        <item name="colorSecondary">@color/accent_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorPrimaryDark">@color/accent_dark</item>
+        <item name="colorPrimaryContainer">#3A2149</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="android:colorBackground">@color/background_darktheme</item>
+        <item name="colorSurface">@color/background_darktheme</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnContainer">@color/white</item>
+        <item name="colorSurfaceVariant">@color/color_surface_variant_dark</item>
+        <item name="colorOnSurfaceVariant">@color/text_color_secondary_dark</item>
+        <item name="colorSurfaceContainer">#1C1C1E</item>
+        <item name="colorSecondaryContainer">@color/color_secondary_container_dark</item>
+        <item name="colorOnSecondaryContainer">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/text_color_secondary_dark</item>
+        <item name="android:textColorTertiary">@color/text_color_secondary_dark</item>
+        <item name="colorOutline">@color/text_color_secondary_dark</item>
+        <item name="colorOutlineVariant">@color/text_color_secondary_dark</item>
+        <item name="colorSurfaceContainerHigh">@color/color_surface_variant_dark</item>
+        <item name="colorSurfaceContainerHighest">#3A3A3C</item>
+        <item name="colorSurfaceContainerLow">@color/color_surface_variant_dark</item>
+        <item name="colorSurfaceContainerLowest">@color/color_surface_variant_dark</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.TrueBlack" parent="Theme.AntennaPod.Dynamic.Dark">
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:color">@color/white</item>
+        <item name="android:colorBackground">@color/black</item>
+        <item name="colorSurface">@color/black</item>
+        <item name="background_color">@color/black</item>
+        <item name="background_elevated">@color/background_elevated_darktheme</item>
+    </style>
+
+    <style name="Theme.AntennaPod.TrueBlack" parent="Theme.AntennaPod.Dark">
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:color">@color/white</item>
+        <item name="android:colorBackground">@color/black</item>
+        <item name="colorSurface">@color/black</item>
+        <item name="background_color">@color/black</item>
+        <item name="background_elevated">@color/background_elevated_darktheme</item>
+        <item name="colorPrimaryContainer">#2A1836</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.Light.NoTitle" parent="Theme.AntennaPod.Dynamic.Light">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Light.NoTitle" parent="Theme.AntennaPod.Light">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.Dark.NoTitle" parent="Theme.AntennaPod.Dynamic.Dark">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dark.NoTitle" parent="Theme.AntennaPod.Dark">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.AntennaPod.TrueBlack.NoTitle" parent="Theme.AntennaPod.TrueBlack">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.TrueBlack.NoTitle" parent="Theme.AntennaPod.Dynamic.TrueBlack">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.Light.Translucent" parent="Theme.AntennaPod.Dynamic.Light.NoTitle">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/AnimationFade</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Light.Translucent" parent="Theme.AntennaPod.Light.NoTitle">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/AnimationFade</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.Dark.Translucent" parent="Theme.AntennaPod.Dynamic.Dark.NoTitle">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/AnimationFade</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dark.Translucent" parent="Theme.AntennaPod.Dark.NoTitle">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/AnimationFade</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Dynamic.TrueBlack.Translucent" parent="Theme.AntennaPod.Dynamic.TrueBlack.NoTitle">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/AnimationFade</item>
+    </style>
+
+    <style name="Theme.AntennaPod.TrueBlack.Translucent" parent="Theme.AntennaPod.TrueBlack.NoTitle">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/AnimationFade</item>
+    </style>
+
+    <style name="AnimationFade">
+        <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:windowExitAnimation">@android:anim/fade_out</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Splash" parent="Theme.SplashScreen">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/launcher_animate</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Splash.Translucent" parent="Theme.AntennaPod.Splash">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/AnimationFade</item>
+    </style>
+
+    <style name="Style.AntennaPod.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/Pear.BarTitle</item>
+        <item name="titleCentered">true</item>
+        <item name="contentInsetStartWithNavigation">0dp</item>
+        <item name="navigationIconTint">?attr/colorPrimary</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="materialThemeOverlay">@style/Theme.AntennaPod.Toolbar</item>
+    </style>
+
+    <style name="Theme.AntennaPod.Toolbar" parent="ThemeOverlay.MaterialComponents.Toolbar.Surface">
+        <item name="action_icon_color">?attr/colorPrimary</item>
+        <item name="colorControlNormal">?attr/colorPrimary</item>
+    </style>
+
+    <style name="AntennaPod.TextView.Heading" parent="@android:style/TextAppearance.Medium">
+        <item name="android:textSize">@dimen/text_size_large</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AntennaPod.TextView.ListItemPrimaryTitle" parent="@style/TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">20sp</item>
+    </style>
+
+    <style name="AntennaPod.TextView.FeedListItemPrimaryTitle" parent="@style/TextAppearance.Material3.BodyLarge">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">20sp</item>
+    </style>
+
+    <style name="AntennaPod.TextView.ListItemSecondaryTitle" parent="@style/TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="AntennaPod.TextView.FeedListItemSecondaryTitle" parent="@style/TextAppearance.Material3.LabelSmall">
+        <item name="android:lines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="OutlinedButtonBetterContrast" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/button_bg_selector</item>
+    </style>
+
+    <style name="FastScrollRecyclerView" parent="android:Widget">
+        <item name="android:scrollbars">none</item>
+        <item name="fastScrollEnabled">true</item>
+        <item name="fastScrollHorizontalThumbDrawable">?attr/scrollbar_thumb</item>
+        <item name="fastScrollHorizontalTrackDrawable">@drawable/scrollbar_track</item>
+        <item name="fastScrollVerticalThumbDrawable">?attr/scrollbar_thumb</item>
+        <item name="fastScrollVerticalTrackDrawable">@drawable/scrollbar_track</item>
+    </style>
+
+    <style name="Widget.AntennaPod.LinearProgressIndicator" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="trackColor">#55888888</item>
+    </style>
+
+    <style name="Widget.AntennaPod.ActionBar" parent="Widget.Material3.Light.ActionBar.Solid">
+        <item name="background">?android:attr/colorBackground</item>
+        <item name="titleTextStyle">@style/Pear.BarTitle</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="AddPodcastTextView" parent="@style/TextAppearance.Material3.BodyMedium">
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:clickable">true</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="TextPill">
+        <item name="android:background">@drawable/bg_pill_translucent</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="TextBottomNav" parent="TextAppearance.Material3.TitleSmall">
+       <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="AppPreferenceThemeOverlay" parent="@style/PreferenceThemeOverlay">
+        <item name="switchPreferenceCompatStyle">@style/AppSwitchPreference</item>
+    </style>
+
+    <style name="AppSwitchPreference" parent="@style/Preference.SwitchPreferenceCompat.Material">
+        <item name="widgetLayout">@layout/preference_material_switch</item>
+    </style>
+
+    <!-- Pear: iOS look shared by every screen -->
+    <style name="Pear" />
+    <style name="Pear.BarTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+    <style name="Pear.LargeTitleText" parent="Pear.BarTitle">
+        <item name="android:textSize">34sp</item>
+    </style>
+    <style name="Pear.SectionTitle" parent="Pear.BarTitle">
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="Pear.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">17sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+    <style name="Pear.Headline" parent="Pear.Body">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Pear.Secondary" parent="Pear.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+    <style name="Pear.Caption" parent="Pear.Secondary">
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="Pear.DateCaps" parent="Pear.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="Pear.Button" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="shapeAppearance">@style/Pear.Shape12</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="rippleColor">#22888888</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Pear.Shape12" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="Pear.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="dialogCornerRadius">14dp</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Pear.Shape14</item>
+    </style>
+    <style name="Pear.Shape14" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+    <style name="Pear.Overflow" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:src">@drawable/ic_pear_more_circle</item>
+        <item name="srcCompat">@drawable/ic_pear_more_circle</item>
+    </style>
+    <style name="Pear.AppBar" parent="Widget.Material3.AppBarLayout">
+        <item name="android:background">?android:attr/colorBackground</item>
+        <item name="liftOnScroll">false</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Pear.LargeTitle" parent="Widget.Material3.CollapsingToolbar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">104dp</item>
+        <item name="layout_scrollFlags">scroll|exitUntilCollapsed|snap</item>
+        <item name="android:background">?android:attr/colorBackground</item>
+        <item name="contentScrim">@null</item>
+        <item name="statusBarScrim">@null</item>
+        <item name="titleCollapseMode">fade</item>
+        <item name="expandedTitleGravity">start|bottom</item>
+        <item name="expandedTitleMarginStart">20dp</item>
+        <item name="expandedTitleMarginEnd">20dp</item>
+        <item name="expandedTitleMarginBottom">8dp</item>
+        <item name="expandedTitleTextAppearance">@style/Pear.LargeTitleText</item>
+        <item name="collapsedTitleGravity">center</item>
+        <item name="collapsedTitleTextAppearance">@style/Pear.BarTitle</item>
+        <item name="maxLines">1</item>
+    </style>
+    <style name="Pear.Toolbar" parent="Style.AntennaPod.Toolbar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">?attr/actionBarSize</item>
+        <item name="layout_collapseMode">pin</item>
+    </style>
+    <style name="Pear.LibraryRow" parent="Pear.Row">
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+    <style name="Pear.Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">@style/Pear.Body</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+        "-//Puppy Crawl//DTD Suppressions 1.1//EN"
+        "http://www.puppycrawl.com/dtds/suppressions_1_1.dtd">
+<suppressions>
+    <suppress checks="LineLength" files="strings.xml"/>
+    
+    <suppress checks="." files="[\\/]generated-sources[\\/]"/>
+    <suppress checks="." files="[\\/]build[\\/]"/>
+    <suppress checks="." files="[\\/]gen[\\/]"/>
+    <suppress checks="." files="[\\/].idea[\\/]"/>
+    
+    <!-- Legacy code, should be gradually updated when touching these lines anyway -->
+    <suppress checks="LineLength" files="(VolumeAdaptionSettingTest.java|DBUpgrader.java|DBWriter.java|PodcastSearchResult.java|HTTPBin.java|UriUtil.java|FeedDiscovererTest.java|UITestUtils.java)"/>
+    <suppress checks="VariableDeclarationUsageDistance" files="(FeedFilterTest.java|ChapterReader.java|FastBlurTransformation.java|PreferencesTest.java|ItemFilterDialog.java)"/>
+    <suppress checks="WhitespaceAround" files="(LongList.java|IntentUtils.java|ShakeListener.java|PodcastSearchResult.java|UITestUtils.java|SkipIntroEndingChangedEvent.java|PlaybackController.java)"/>
+    <suppress checks="WhitespaceAfter" files="(LongList.java|IntentUtils.java|TimeSpeedConverter.java|PlaybackController.java|PodcastSearchResult.java)"/>
+    <suppress checks="AbbreviationAsWordInName" files="(FeedItemPermutorsTest.java|DBUpgrader.java|PodDBAdapter.java|DBWriter.java|DBReader.java|RewindAfterPauseUtilTest.java|GpodnetUploadChangesResponse.java|GpodnetEpisodeActionPostResponse.java|UrlCheckerTest.java|UriUtilTest.java|UriUtil.java|FeedDiscovererTest.java|UITestUtils.java|APCleanupAlgorithmTest.java|APNullCleanupAlgorithm.java|APCleanupAlgorithm.java|HTTPBin.java|UITestUtilsTest.java|FeedDiscoverer.java|APQueueCleanupAlgorithm.java)"/>
+    <suppress checks="NeedBraces" files="(FeedPreferences.java|DownloadRequest.java|HTTPBin.java|UITestUtils.java)"/>
+    <suppress checks="NonEmptyAtclauseDescription" files="(FeedFilter.java|AspectRatioVideoView.java|PodcastSearchResult.java|OpmlBackupAgent.java)"/>
+    <suppress checks="OperatorWrapCheck" files="(Atom.java|DBUpgrader.java|PodDBAdapter.java|PlaybackController.java|GpodnetUploadChangesResponse.java|HtmlToPlainText.java|PodcastSearchResult.java|PowerConnectionReceiver.java|FeedDiscoverer.java)"/>
+    <suppress checks="JavadocParagraph" files="(FeedItemPermutors.java|HtmlToPlainText.java|FeedItemMenuHandler.java|RewindAfterPauseUtils.java|UITestUtils.java|NestedScrollableHost.java)"/>
+    <suppress checks="JavadocTagContinuationIndentation" files="(LongList.java|DBReader.java|GpodnetService.java|FeedDiscoverer.java)"/>
+    <suppress checks="MemberName" files="(OpmlBackupAgent.java|ShakeListener.java|PlaybackController.java|AspectRatioVideoView.java)"/>
+    <suppress checks="LocalVariableName" files="(ShakeListener.java|ItemEnqueuePositionCalculatorTest.java)"/>
+</suppressions>

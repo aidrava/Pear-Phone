@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- The FrameLayout is needed: RecyclerView's ItemAnimator changes alpha, like our played state. -->
+    <LinearLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_episode_list_item"
+        android:baselineAligned="false"
+        android:duplicateParentState="true"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="8dp">
+
+        <LinearLayout
+            android:id="@+id/left_padding"
+            android:layout_width="wrap_content"
+            android:layout_height="64dp">
+
+            <ImageView
+                android:id="@+id/drag_handle"
+                android:layout_width="26dp"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:paddingEnd="8dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/ic_pear_list"
+                app:tint="?android:attr/textColorSecondary" />
+
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/coverHolder"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginEnd="12dp"
+            app:cardBackgroundColor="@color/non_square_icon_background"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:cardPreventCornerOverlap="false">
+
+            <TextView
+                android:id="@+id/txtvPlaceholder"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="3"
+                android:padding="4dp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="11sp" />
+
+            <ImageView
+                android:id="@+id/imgvCover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+
+        </androidx.cardview.widget.CardView>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingEnd="12dp">
+
+                <TextView
+                    android:id="@+id/txtvPubDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    style="@style/Pear.DateCaps" />
+
+                <TextView
+                    android:id="@+id/separatorIcons"
+                    android:layout_width="6dp"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no" />
+
+                <ImageView
+                    android:id="@+id/statusInbox"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:contentDescription="@string/is_inbox_label"
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_inbox"
+                    app:tint="?android:attr/textColorSecondary" />
+
+                <ImageView
+                    android:id="@+id/ivIsVideo"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:contentDescription="@string/media_type_video_label"
+                    app:srcCompat="@drawable/ic_videocam"
+                    app:tint="?android:attr/textColorSecondary" />
+
+                <ImageView
+                    android:id="@+id/isFavorite"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:layout_marginStart="2dp"
+                    android:contentDescription="@string/is_favorite_label"
+                    app:srcCompat="@drawable/ic_star"
+                    app:tint="?android:attr/textColorSecondary" />
+
+                <ImageView
+                    android:id="@+id/ivInPlaylist"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:layout_marginStart="2dp"
+                    android:contentDescription="@string/in_queue_label"
+                    app:srcCompat="@drawable/ic_playlist_play"
+                    app:tint="?android:attr/textColorSecondary" />
+
+            </LinearLayout>
+
+            <!-- Title is read as contentDescription of left_padding, so it comes first. -->
+            <TextView
+                android:id="@+id/txtvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="2"
+                android:paddingEnd="12dp"
+                android:textAlignment="viewStart"
+                style="@style/Pear.Headline" />
+
+            <TextView
+                android:id="@+id/txtvDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:paddingEnd="12dp"
+                android:textAlignment="viewStart"
+                android:visibility="gone"
+                style="@style/Pear.Secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <include layout="@layout/pear_capsule" />
+
+                <ImageView
+                    android:id="@+id/downloadedIcon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="10dp"
+                    android:contentDescription="@string/downloads_label"
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_pear_downloaded"
+                    app:tint="?android:attr/textColorSecondary" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/moreIcon"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/overflow_more"
+                    android:padding="11dp"
+                    app:srcCompat="@drawable/ic_pear_more"
+                    app:tint="?android:attr/textColorSecondary" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1px"
+                android:layout_marginTop="4dp"
+                android:background="?attr/pear_hairline" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

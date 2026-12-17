@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="pending_intent_download_service_notification" type="id"/>
+    <item name="pending_intent_download_service_report" type="id"/>
+    <item name="pending_intent_playback_speed" type="id"/>
+    <item name="pending_intent_player_activity" type="id"/>
+    <item name="pending_intent_empty_widget" type="id"/>
+</resources>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/rowShows"
+        android:text="@string/subscriptions_label"
+        app:drawableEndCompat="@drawable/ic_pear_chevron"
+        app:drawableStartCompat="@drawable/ic_pear_shows"
+        style="@style/Pear.LibraryRow" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:layout_marginStart="56dp"
+        android:background="?attr/pear_hairline" />
+
+    <TextView
+        android:id="@+id/rowSaved"
+        android:text="@string/favorite_episodes_label"
+        app:drawableEndCompat="@drawable/ic_pear_chevron"
+        app:drawableStartCompat="@drawable/ic_pear_saved"
+        style="@style/Pear.LibraryRow" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:layout_marginStart="56dp"
+        android:background="?attr/pear_hairline" />
+
+    <TextView
+        android:id="@+id/rowDownloaded"
+        android:text="@string/downloads_label"
+        app:drawableEndCompat="@drawable/ic_pear_chevron"
+        app:drawableStartCompat="@drawable/ic_pear_downloaded"
+        style="@style/Pear.LibraryRow" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:layout_marginStart="56dp"
+        android:background="?attr/pear_hairline" />
+
+    <TextView
+        android:id="@+id/rowLatest"
+        android:text="@string/episodes_label"
+        app:drawableEndCompat="@drawable/ic_pear_chevron"
+        app:drawableStartCompat="@drawable/ic_pear_latest"
+        style="@style/Pear.LibraryRow" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:layout_marginStart="56dp"
+        android:background="?attr/pear_hairline" />
+
+    <TextView
+        android:id="@+id/rowQueue"
+        android:text="@string/queue_label"
+        app:drawableEndCompat="@drawable/ic_pear_chevron"
+        app:drawableStartCompat="@drawable/ic_pear_queue"
+        style="@style/Pear.LibraryRow" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:layout_marginStart="56dp"
+        android:background="?attr/pear_hairline" />
+
+    <TextView
+        android:id="@+id/rowHistory"
+        android:text="@string/playback_history_label"
+        app:drawableEndCompat="@drawable/ic_pear_chevron"
+        app:drawableStartCompat="@drawable/ic_pear_clock"
+        style="@style/Pear.LibraryRow" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:layout_marginStart="56dp"
+        android:background="?attr/pear_hairline" />
+
+    <TextView
+        android:id="@+id/updatedTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="8dp"
+        android:text="@string/pear_recently_updated"
+        style="@style/Pear.SectionTitle" />
+
+    <TextView
+        android:id="@+id/emptyLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="8dp"
+        android:text="@string/no_subscriptions_label"
+        android:visibility="gone"
+        style="@style/Pear.Secondary" />
+
+</LinearLayout>

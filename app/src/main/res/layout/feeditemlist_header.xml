@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/headerContainer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="?attr/actionBarSize"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/additional_horizontal_spacing">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/coverHolder"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        app:cardBackgroundColor="@color/non_square_icon_background"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:cardPreventCornerOverlap="false">
+
+        <ImageView
+            android:id="@+id/imgvCover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/txtvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="14dp"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:maxLines="2"
+        style="@style/Pear.SectionTitle" />
+
+    <TextView
+        android:id="@+id/txtvAuthor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:maxLines="1"
+        style="@style/Pear.Secondary" />
+
+    <LinearLayout
+        android:id="@+id/buttonContainer"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/butLatest"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/pear_accent_button"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/butLatestIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_play_24dp"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/butLatestText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:maxLines="1"
+                android:text="@string/pear_latest_episode"
+                android:textColor="@color/white"
+                style="@style/Pear.Headline" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/butSubscribe"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/pear_fill_button"
+            android:gravity="center"
+            android:text="@string/pear_follow"
+            android:textColor="?attr/colorPrimary"
+            android:visibility="gone"
+            style="@style/Pear.Headline" />
+
+        <TextView
+            android:id="@+id/butRestore"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/pear_fill_button"
+            android:gravity="center"
+            android:text="@string/restore_archive_label"
+            android:textColor="?attr/colorPrimary"
+            android:visibility="gone"
+            style="@style/Pear.Headline" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtvFailure"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:text="@string/refresh_failed_msg"
+        android:textColor="?attr/icon_red"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/txtvUpdatesDisabled"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:visibility="gone"
+        style="@style/Pear.Caption" />
+
+    <TextView
+        android:id="@+id/headerDescriptionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="12dp"
+        android:ellipsize="end"
+        android:maxLines="3"
+        android:textColor="?android:attr/textColorPrimary"
+        style="@style/Pear.Secondary" />
+
+    <TextView
+        android:id="@+id/subscribeNagLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/state_deleted_not_subscribed"
+        android:visibility="gone"
+        style="@style/Pear.Caption" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:id="@+id/butSort"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:drawablePadding="6dp"
+            android:text="@string/pear_episodes"
+            app:drawableEndCompat="@drawable/ic_pear_chevron_down"
+            style="@style/Pear.SectionTitle" />
+
+        <TextView
+            android:id="@+id/txtvInformation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:textColor="?attr/colorPrimary"
+            android:visibility="invisible"
+            style="@style/Pear.Caption" />
+
+        <ImageView
+            android:id="@+id/butFilter"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/filter"
+            android:padding="10dp"
+            app:srcCompat="@drawable/ic_filter"
+            app:tint="?attr/colorPrimary" />
+
+    </LinearLayout>
+
+</LinearLayout>

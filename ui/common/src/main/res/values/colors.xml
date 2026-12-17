@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="white">#FFFFFF</color>
+    <color name="grey100">#f5f5f5</color>
+    <color name="grey600">#757575</color>
+    <color name="light_gray">#E5E5EA</color>
+    <color name="medium_gray">#AEAEB2</color>
+    <color name="black">#000000</color>
+    <color name="image_readability_tint">#80000000</color>
+    <color name="feed_text_bg">#55333333</color>
+
+    <!-- Theme colors -->
+    <color name="background_light">#FFFFFF</color>
+    <color name="background_elevated_light">#F2F2F7</color>
+    <color name="background_darktheme">#000000</color>
+    <color name="background_elevated_darktheme">#1C1C1E</color>
+    <color name="non_square_icon_background">#22777777</color>
+    <color name="seek_background_light">#90000000</color>
+    <color name="seek_background_dark">#905B5B5B</color>
+    <color name="text_color_secondary_light">#8A8A8E</color>
+    <color name="text_color_secondary_dark">#8D8D93</color>
+    <color name="color_surface_variant_light">#E5E5EA</color>
+    <color name="color_surface_variant_dark">#2C2C2E</color>
+    <color name="color_secondary_container_light">#F2F2F7</color>
+    <color name="color_secondary_container_dark">#2C2C2E</color>
+
+    <color name="accent_light">#9933FF</color>
+    <color name="accent_dark">#BF5AF2</color>
+
+    <color name="gradient_000">#7B2BE0</color>
+    <color name="gradient_025">#9933FF</color>
+    <color name="gradient_075">#B45CFF</color>
+    <color name="gradient_100">#D08CFF</color>
+    <color name="pear_hairline_light">#C6C6C8</color>
+    <color name="pear_hairline_dark">#38383A</color>
+    <color name="pear_fill_light">#1F767680</color>
+    <color name="pear_fill_dark">#3D767680</color>
+</resources>

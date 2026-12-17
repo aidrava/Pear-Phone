@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="InconsistentLayout"
+    tools:viewBindingIgnore="true">
+
+    <!-- InconsistentLayout: Tablet layout does not have a drawer -->
+    <!-- viewBindingIgnore: Configurations for main.xml must
+            agree on the root element's ID -->
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/overview_coordinator_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/main_content_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentTop="true"
+                android:foreground="?android:windowContentOverlay"
+                tools:background="@android:color/holo_red_dark" />
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/audioplayerFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?android:attr/colorBackground"
+                android:elevation="0dp"
+                android:visibility="gone"
+                android:fitsSystemWindows="false"
+                app:layout_behavior="com.google.android.material.bottomsheet.ViewPagerBottomSheetBehavior" />
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/navDrawerFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:orientation="vertical" />
+
+    </androidx.drawerlayout.widget.DrawerLayout>
+
+    <!-- Covers the bottom of the pages and of the player, and moves away when the player opens -->
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical">
+
+        <View
+            android:id="@+id/tabHairline"
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:background="?attr/pear_hairline" />
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNavigationView"
+            style="@style/Widget.MaterialComponents.BottomNavigationView"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:minHeight="58dp"
+            android:background="?android:attr/colorBackground"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:elevation="0dp"
+            app:itemActiveIndicatorStyle="@null"
+            app:itemBackground="@null"
+            app:itemIconSize="24dp"
+            app:itemIconTint="@color/pear_tab"
+            app:itemPaddingBottom="6dp"
+            app:itemPaddingTop="7dp"
+            app:itemRippleColor="@android:color/transparent"
+            app:itemTextAppearanceActive="@style/TextBottomNav"
+            app:itemTextAppearanceActiveBoldEnabled="false"
+            app:itemTextAppearanceInactive="@style/TextBottomNav"
+            app:itemTextColor="@color/pear_tab"
+            app:labelVisibilityMode="labeled" />
+
+        <View
+            android:id="@+id/bottom_padding"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="?android:attr/colorBackground" />
+
+    </LinearLayout>
+
+</FrameLayout>
