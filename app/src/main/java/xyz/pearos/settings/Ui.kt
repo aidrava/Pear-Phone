@@ -169,7 +169,8 @@ class Screen(val a: A, val key: String, val arg: String?, private val back: Stri
             val hits = a.index().filter { (r, path) -> q.split(' ').all { w -> w in (r.title + " " + r.kw + " " + path).lowercase() } }.take(40)
             if (hits.isEmpty()) body.addView(TextView(a).apply { text = "No Results"; gravity = Gravity.CENTER; setTextColor(th.sec); setPadding(0, a.dp(60), 0, 0) })
             else addGroup(Group(hits.map { it.first }), hits.map { it.second })
-        } else for (g in pg.groups(a)) if (g.rows.isNotEmpty()) addGroup(g, null)
+        } else for (g in pg.groups(a)) if (g.view != null) { g.header?.let { body.addView(label(it.uppercase(), a.dp(16), a.dp(6), 13f)) }; body.addView(g.view.invoke(a)) }
+            else if (g.rows.isNotEmpty()) addGroup(g, null)
         scroll.post { scroll.scrollTo(0, y) }
     }
 

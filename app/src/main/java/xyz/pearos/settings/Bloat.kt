@@ -42,7 +42,7 @@ object Bloat {
     private fun name(a: A, i: ApplicationInfo) = i.loadLabel(a.packageManager).toString()
     fun count(a: A) = all(a, true).size
 
-    private fun su(cmd: String): Boolean = runCatching {
+    fun su(cmd: String): Boolean = runCatching {
         val p = ProcessBuilder("su", "-c", cmd).redirectErrorStream(true).start()
         val out = StringBuilder(); val r = thread { out.append(p.inputStream.bufferedReader().readText()) }
         if (!p.waitFor(60, TimeUnit.SECONDS)) { p.destroy(); return false }

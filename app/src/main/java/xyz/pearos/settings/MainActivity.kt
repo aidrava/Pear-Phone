@@ -167,7 +167,7 @@ class MainActivity : Activity() {
     override fun onActivityResult(req: Int, res: Int, d: Intent?) {
         super.onActivityResult(req, res, d)
         if (req == 7 && res == RESULT_OK && d != null) pending?.let { r ->
-            val u = d.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+            val u = d.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI) ?: d.data
             runCatching { r.set(this, u ?: Unit) }
             stack.lastOrNull()?.refresh()
         }

@@ -41,7 +41,8 @@ class Row(
     val need: String? = null,             // "write" | "dnd" | "loc": special access asked on first use
     val drawable: ((A) -> Drawable?)? = null,
 )
-class Group(val rows: List<Row>, val header: String? = null, val footer: String? = null)
+/** view: drawn instead of rows. */
+class Group(val rows: List<Row>, val header: String? = null, val footer: String? = null, val view: ((A) -> android.view.View)? = null)
 class Page(val title: String, val groups: (A) -> List<Group>)
 
 const val ORANGE = 0xFFFF9500.toInt(); const val BLUE = 0xFF007AFF.toInt(); const val GREEN = 0xFF34C759.toInt()
@@ -108,6 +109,9 @@ fun intents(a: A, specs: List<Any>): List<Intent> = specs.mapNotNull { s ->
     }
 }
 
+fun hour24() = toggle("24-Hour Time", "schedule", GRAY, "clock format", "write", { a -> android.text.format.DateFormat.is24HourFormat(a) },
+    { a, v -> Settings.System.putString(a.contentResolver, Settings.System.TIME_12_24, if (v) "24" else "12"); kotlin.concurrent.thread { Bloat.su("am broadcast -a android.intent.action.TIME_SET --ei android.intent.extra.TIME_PREF_24_HOUR_FORMAT ${if (v) 1 else 0}") } })
+
 val PAGES: Map<String, (A, String?) -> Page> = mapOf(
     "main" to { _, _ -> Page("Settings") { listOf(
         Group(listOf(Row("", "", 0, "", T.PROFILE, { a -> "Android ${Build.VERSION.RELEASE}  ·  ${Build.MODEL}" }, page = "about", arg = "", opts = listOf("name")))),
@@ -126,7 +130,9 @@ val PAGES: Map<String, (A, String?) -> Page> = mapOf(
         )),
         Group(listOf(
             page("General", "settings", GRAY, "about update storage language keyboard date time", "general"),
-            link("Control Centre", "toggle_on", GRAY, "quick settings shortcuts accessibility service pear", { a -> if ((Settings.Secure.getString(a.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "").contains("pear", true)) "On" else "Off" }, "android.settings.ACCESSIBILITY_SETTINGS"),
+            page("Control Centre", "toggle_on", GRAY, "quick settings shortcuts buttons tiles customise", "controls"),
+            page("Status Bar", "battery_full", GRAY, "battery percentage clock 24 hour 12 hour time network icons", "statusbar"),
+            page("Navigation", "touch_app", BLUE, "gestures buttons home bar back swipe navigation bar", "navigation"),
             page("Display & Brightness", "brightness_6", BLUE, "screen dark light text size timeout rotation", "display"),
             page("Home Screen", "apps", PURPLE, "launcher home app", "home"),
             page("Wallpaper", "wallpaper", TEAL, "background lock screen image", "wallpaper"),
@@ -135,7 +141,10 @@ val PAGES: Map<String, (A, String?) -> Page> = mapOf(
             page("Battery", "battery_full", GREEN, "power charge health saver", "battery", v = { a -> "${bat(a)?.getIntExtra(BatteryManager.EXTRA_LEVEL, 0)}%" }),
             page("Privacy & Security", "privacy_tip", BLUE, "location permissions tracking", "privacy"),
         )),
+        Group(listOf(link("Phone", "phone_android", GREEN, "caller id spam protection block telemarketer silence unknown callers", { _ -> "Caller ID & Spam" },
+            { _: A -> Intent().setClassName("xyz.pearos.phone", "xyz.pearos.phone.MainActivity").putExtra("tab", "spam").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }))),
         Group(listOf(page("Apps", "layers", INDIGO, "applications installed app info uninstall", "apps", v = { a -> launchables(a).size.toString() }),
+            page("App Icons", "apps", PURPLE, "icon shape circle squircle square corner radius rename name", "icons"),
             page("Hide Apps", "apps", INDIGO, "hidden home screen app library conceal", "hide", v = { a -> Hidden.list(a).size.let { if (it == 0) "" else "$it" } }),
             page("Remove Bloatware", "layers", RED, "bloat uninstall remove preinstalled unwanted junk apps", "bloat", v = { a -> Bloat.count(a).let { if (it == 0) "" else "$it" } }))),
     ) } },
@@ -189,6 +198,10 @@ val PAGES: Map<String, (A, String?) -> Page> = mapOf(
     ))) } },
 
     "notifications" to { _, _ -> Page("Notifications") { listOf(
+        Group(listOf(toggle("Pop-Up Banners", "notifications", RED, "heads up notification appear over screen banner",
+            get = { a -> Settings.Global.getInt(a.contentResolver, "heads_up_notifications_enabled", 1) == 1 }) { _, v ->
+            kotlin.concurrent.thread { Bloat.su("settings put global heads_up_notifications_enabled ${if (v) 1 else 0}") }
+        }), null, "Off: new notifications go to Notification Centre without appearing over the screen. Calls still show."),
         Group(listOf(
             link("App Notifications", "notifications", RED, "banners badges per app", null, "android.settings.ALL_APPS_NOTIFICATION_SETTINGS", "android.settings.NOTIFICATION_SETTINGS", { a: A -> Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE", a.packageName) }),
             link("Notification Access", "notifications", RED, "listeners read", null, "android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"),
@@ -279,7 +292,7 @@ val PAGES: Map<String, (A, String?) -> Page> = mapOf(
 
     "datetime" to { _, _ -> Page("Date & Time") { listOf(
         Group(listOf(
-            toggle("24-Hour Time", "schedule", GRAY, "clock format", "write", { a -> Settings.System.getString(a.contentResolver, Settings.System.TIME_12_24) == "24" }, { a, v -> Settings.System.putString(a.contentResolver, Settings.System.TIME_12_24, if (v) "24" else "12") }),
+            hour24(),
             value("Time Zone") { java.util.TimeZone.getDefault().id },
         )),
         Group(listOf(link("Date & Time Settings", "settings", GRAY, "automatic set time zone", null, "android.settings.DATE_SETTINGS"))),
@@ -313,7 +326,7 @@ val PAGES: Map<String, (A, String?) -> Page> = mapOf(
         link("Choose New Wallpaper", "wallpaper", TEAL, "photo image background", null, "android.intent.action.SET_WALLPAPER"),
         link("Live Wallpapers", "layers", TEAL, "animated", null, "android.service.wallpaper.LIVE_WALLPAPER_CHOOSER"),
         link("Themes", "wallpaper", PINK, "samsung galaxy themes", null, "launch:com.samsung.android.themestore", "android.settings.DISPLAY_SETTINGS"),
-    ))) } },
+    )), Group(emptyList(), "Collection", view = Walls::grid)) } },
 
     "access" to { _, _ -> Page("Accessibility") { listOf(
         Group(listOf(
@@ -335,6 +348,7 @@ val PAGES: Map<String, (A, String?) -> Page> = mapOf(
     ) } },
 
     "battery" to { _, _ -> Page("Battery") { listOf(
+        Group(listOf(Bars.percent())),
         Group(listOf(
             value("Charge") { a -> "${bat(a)?.getIntExtra(BatteryManager.EXTRA_LEVEL, 0)}%" },
             value("State") { a -> when (bat(a)?.getIntExtra(BatteryManager.EXTRA_STATUS, 0)) { BatteryManager.BATTERY_STATUS_CHARGING -> "Charging"; BatteryManager.BATTERY_STATUS_FULL -> "Full"; BatteryManager.BATTERY_STATUS_DISCHARGING -> "On Battery"; else -> "Not Charging" } },
@@ -364,6 +378,13 @@ val PAGES: Map<String, (A, String?) -> Page> = mapOf(
     ) } },
 
     "hide" to { _, _ -> Hidden.page },
+    "statusbar" to { _, _ -> Bars.status },
+    "navigation" to { _, _ -> Bars.navigation },
+    "icons" to { _, _ -> Look.icons },
+    "icon" to { a, p -> Look.app(a, p ?: "") },
+    "iconsets" to { _, p -> Sets.page(p ?: "") },
+    "iconfrom" to { _, p -> Look.from(p ?: "") },
+    "controls" to { _, _ -> Look.controls(link("Access", "toggle_on", GRAY, "quick settings shortcuts accessibility service pear", { a -> if ((Settings.Secure.getString(a.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: "").contains("pear", true)) "On" else "Off" }, "android.settings.ACCESSIBILITY_SETTINGS")) },
 
     "bloat" to { _, _ -> Bloat.page },
 
