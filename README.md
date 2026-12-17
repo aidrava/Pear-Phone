@@ -1,9 +1,25 @@
-Modified for Pear Phone in December 2026; the original README follows.
+<img src="pear/keyboard-icon.png" width="96" alt="Pear Keyboard">
+
+# Pear Keyboard
+
+Keyboard, English and Hindi.
+
+**Forked from [HeliBoard](https://github.com/HeliBorg/HeliBoard)** by Helium314 and contributors, licence GPL-3.0. Modified for Pear Phone in December 2026; the original README follows below.
+
+## Screenshots
+
+<table><tr>
+<td align="center"><img src="pear/keyboard.png" width="220" alt="Pear Keyboard screenshot"></td>
+</tr></table>
 
 > **Hobby project.** Made for fun and learning, for personal use. It is not a product and nothing here is sold or run as a business.
 > It is not affiliated with, endorsed by or connected to Apple, Google or Samsung. Their names and trademarks belong to them and are only used to describe what the project looks like or works with.
 > Something here is yours and should not be? Please open an issue and it will be removed.
 > The licences in this repository still apply to the code they cover.
+
+Overview of all apps: https://github.com/aidrava/Pear-Phone
+
+---
 
 # HeliBoard
 HeliBoard is a privacy-conscious and customizable open-source keyboard, based on AOSP / OpenBoard.
