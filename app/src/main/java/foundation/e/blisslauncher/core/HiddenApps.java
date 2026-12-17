@@ -50,7 +50,7 @@ public class HiddenApps extends ContentProvider {
                     icons = false;
                 }
                 // Not a ForceReloadEvent: it gets lost when an older LauncherActivity was destroyed after the new one started.
-                AppProvider.redraw = true;
+                AppProvider.look++;
                 AppProvider.getInstance(app).reload(true);
             }, app, android.os.SystemClock.uptimeMillis() + 600);
         });

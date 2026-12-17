@@ -63,8 +63,8 @@ public class AppProvider {
     /** Represents all shortcuts which user has created. */
     private Map<String, ShortcutInfoCompat> mShortcutInfoCompats;
 
-    /** The next list replaces a home screen that is already drawn. */
-    public static volatile boolean redraw = false;
+    /** Raised when the next list must replace home screens that are already drawn (there can be two LauncherActivity instances). */
+    public static volatile int look = 0;
 
     private boolean appsLoaded = false;
     private boolean shortcutsLoaded = false;

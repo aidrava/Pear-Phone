@@ -222,6 +222,7 @@ public class LauncherActivity extends AppCompatActivity
     private BlissDragShadowBuilder dragShadowBuilder;
     private boolean allAppsDisplayed;
     private EventsObserverImpl eventsObserver;
+    private int look = AppProvider.look;
     private boolean forceRefreshSuggestedApps = false;
 
     private List<ApplicationItem> mSuggestedApps = new ArrayList<>();
@@ -414,8 +415,8 @@ public class LauncherActivity extends AppCompatActivity
                     public void onNext(List<LauncherItem> launcherItems) {
                         if (launcherItems == null || launcherItems.size() <= 0) {
                             BlissLauncher.getApplication(LauncherActivity.this).getAppProvider().reload(true);
-                        } else if (!allAppsDisplayed || AppProvider.redraw) { // redraw: icons, names or hidden apps changed
-                            AppProvider.redraw = false;
+                        } else if (!allAppsDisplayed || look != AppProvider.look) { // icons, names or hidden apps changed
+                            look = AppProvider.look;
                             if (mFolderWindowContainer.getVisibility() == View.VISIBLE) returnToHomeScreen();
                             showApps(launcherItems);
                         }
