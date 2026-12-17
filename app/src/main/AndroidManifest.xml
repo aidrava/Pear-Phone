@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <application android:requestLegacyExternalStorage="true" android:label="Files" android:icon="@mipmap/ic_files" android:allowBackup="false" android:theme="@style/App">
+        <activity android:name=".FilesActivity" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize"
+            android:configChanges="uiMode|fontScale|screenSize|orientation|keyboardHidden|screenLayout|smallestScreenSize|density|locale|layoutDirection">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="xyz.pearos.files.share" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/share_paths" />
+        </provider>
+    </application>
+</manifest>
