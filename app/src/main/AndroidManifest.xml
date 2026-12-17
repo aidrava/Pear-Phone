@@ -63,6 +63,9 @@
                 <action android:name="android.telecom.InCallService" />
             </intent-filter>
         </service>
+        <service android:name=".Screening" android:exported="true" android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter><action android:name="android.telecom.CallScreeningService" /></intent-filter>
+        </service>
         <service android:name=".RecorderService" android:exported="false"
             android:foregroundServiceType="microphone" />
         <service android:name=".RecordAccess" android:exported="true" android:label="Pear Voicemail recording"

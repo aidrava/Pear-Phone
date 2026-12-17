@@ -25,6 +25,7 @@ object Voicemail {
     private fun ttsFile(c: Context) = File(c.cacheDir, "greeting_tts.wav")
 
     fun onAdded(c: Context, call: Call) {
+        if (!active) link(c, false)
         if (call.state != Call.STATE_RINGING || !Prefs.vmOn(c)) return
         val ms = Prefs.secs(c) * 1000L
         val r = Runnable { timers.remove(call); try { fire(c, call) } catch (t: Throwable) { fail(t) } }
@@ -49,19 +50,24 @@ object Voicemail {
 
     fun onRemoved(call: Call) { timers.remove(call)?.let { h.removeCallbacks(it) } }
 
+    /** Samsung driver switch: our playback goes to the caller and the caller to our recorder; speaker and mic are out of it.
+     *  It outlives the app, and a normal call is silent with it on, so it is cleared around every call. */
+    private const val LINK = "g_call_forwarding_enable"
+    private fun link(c: Context, on: Boolean): Boolean {
+        val a = c.getSystemService(AudioManager::class.java)
+        a.setParameters("$LINK=$on"); val now = a.getParameters(LINK); Log.i(T, "direct audio want=$on now=$now")
+        return now.endsWith("=$on")
+    }
+
     private fun greet(c: Context) {
-        Calls.svc?.setAudioRoute(CallAudioState.ROUTE_SPEAKER)
         val am = c.getSystemService(AudioManager::class.java)
+        Calls.svc?.setAudioRoute(CallAudioState.ROUTE_WIRED_OR_EARPIECE) // never the loudspeaker
         c.startActivity(Intent(c, InCallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        Log.i(T, "a11y=${RecordAccess.on}")
-        Log.i(T, "active; audio mode=${am.mode} speaker=${am.isSpeakerphoneOn}")
-        loud(am)
-        // The caller only hears what the mic picks up from the speaker, so wait for the route.
+        Log.i(T, "active; mode=${am.mode} a11y=${RecordAccess.on}")
         h.postDelayed({
             try {
                 if (phase != "greet") return@postDelayed
-                Calls.svc?.setAudioRoute(CallAudioState.ROUTE_SPEAKER)
-                Log.i(T, "route=${Calls.svc?.callAudioState?.route} speaker=${am.isSpeakerphoneOn}")
+                if (link(c, true)) loud(am) else Log.w(T, "direct audio refused; caller will not hear the greeting")
                 val g = greetingFile(c)
                 val own = g.length() > 0 && try { play(c, g); true } catch (t: Throwable) {
                     Log.w(T, "own greeting set aside: ${t.message}"); mp?.release(); mp = null
@@ -70,7 +76,7 @@ object Voicemail {
                 Log.i(T, if (own) "greeting=user" else "greeting=default")
                 if (!own) play(c, null)
             } catch (t: Throwable) { fail(t) }
-        }, 1500)
+        }, 300)
     }
 
     private fun play(c: Context, f: File?) {
@@ -80,7 +86,7 @@ object Voicemail {
             if (f != null) setDataSource(f.path) else c.resources.openRawResourceFd(R.raw.greeting).use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
             setOnCompletionListener { Log.i(T, "greeting done"); beepThenRecord(c) }
             setOnErrorListener { _, w, x -> Log.e(T, "player err $w/$x"); beepThenRecord(c); true }
-            prepare(); check(duration <= 31_000) { "too long: ${duration / 1000}s" }; start()
+            prepare(); setVolume(.7f, .7f); check(duration <= 31_000) { "too long: ${duration / 1000}s" }; start()
         }
     }
 
@@ -88,16 +94,17 @@ object Voicemail {
     private val vols = HashMap<Int, Int>()
     private fun loud(a: AudioManager) {
         am = a
-        for (st in intArrayOf(AudioManager.STREAM_MUSIC, AudioManager.STREAM_VOICE_CALL)) {
+        for (st in intArrayOf(AudioManager.STREAM_MUSIC)) {
             vols.putIfAbsent(st, a.getStreamVolume(st)); a.setStreamVolume(st, a.getStreamMaxVolume(st), 0)
         }
     }
-    private fun restoreVolume() { vols.forEach { (st, v) -> am?.setStreamVolume(st, v, 0) }; vols.clear() }
+    /** Also hands the sound back to the normal call path. */
+    private fun restoreVolume() { Calls.svc?.let { link(it, false) }; vols.forEach { (st, v) -> am?.setStreamVolume(st, v, 0) }; vols.clear() }
 
     private fun beepThenRecord(c: Context) {
         if (phase != "greet") return
         phase = "beep"; mp?.release(); mp = null
-        try { ToneGenerator(AudioManager.STREAM_MUSIC, 100).startTone(ToneGenerator.TONE_PROP_BEEP, 400) } catch (t: Throwable) { Log.e(T, "beep", t) }
+        try { ToneGenerator(AudioManager.STREAM_MUSIC, 60).startTone(ToneGenerator.TONE_PROP_BEEP, 400) } catch (t: Throwable) { Log.e(T, "beep", t) }
         h.postDelayed({
             try {
                 if (phase != "beep") return@postDelayed

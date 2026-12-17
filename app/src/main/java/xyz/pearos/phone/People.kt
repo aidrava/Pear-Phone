@@ -91,6 +91,7 @@ object Who {
                 try { app.contentResolver.query(Uri.withAppendedPath(PhoneLookup.CONTENT_FILTER_URI, Uri.encode(n)), arrayOf(PhoneLookup.DISPLAY_NAME, PhoneLookup.TYPE, PhoneLookup.LABEL, PhoneLookup.PHOTO_URI, PhoneLookup.CONTACT_ID, PhoneLookup.LOOKUP_KEY), null, null, null)?.use {
                     if (it.moveToFirst()) i = Info(it.getString(0), CommonDataKinds.Phone.getTypeLabel(app.resources, it.getInt(1), it.getString(2)).toString().lowercase(), it.getString(3), Contacts.getLookupUri(it.getLong(4), it.getString(5))) } } catch (_: Throwable) {}
                 Calls.h.post { busy.remove(n); cache[n] = i; Calls.changed() }
+                if (i.name == null) { Spam.look(app, n); Calls.h.post { Calls.changed() } }
             }.start() }
         return null
     }

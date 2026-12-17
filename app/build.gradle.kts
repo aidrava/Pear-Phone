@@ -15,3 +15,6 @@ android {
         versionName = "0.1"
     }
 }
+dependencies {
+    implementation("com.googlecode.libphonenumber:geocoder:3.45")
+}

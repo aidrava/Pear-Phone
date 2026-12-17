@@ -29,8 +29,11 @@ fun Call.who(c: Context): String {
     if (n.isEmpty() || (d.handlePresentation != TelecomManager.PRESENTATION_ALLOWED && d.handlePresentation != 0))
         return if (d.handlePresentation == TelecomManager.PRESENTATION_RESTRICTED) "No Caller ID" else if (d.handlePresentation == TelecomManager.PRESENTATION_PAYPHONE) "Payphone" else n.ifEmpty { "Unknown" }
     if (n.length <= 6 && c.isEmergency(n)) return "Emergency Call"
-    return Who.get(c, n)?.name ?: d.callerDisplayName?.takeIf { it.isNotEmpty() } ?: c.fmt(n)
+    return Who.get(c, n)?.name ?: Spam.nameNow(n) ?: d.callerDisplayName?.takeIf { it.isNotEmpty() } ?: c.fmt(n)
 }
+
+fun Call.kind(c: Context): Kind? = if (isConf || number().isEmpty() || Who.get(c, number())?.name != null) null else Spam.kind(c, number(), details?.callerDisplayName)
+val Call.hushed get() = state == Call.STATE_RINGING && Spam.quiet == number()
 
 object Calls {
     val h = Handler(Looper.getMainLooper())
@@ -93,7 +96,7 @@ class PearInCallService : InCallService() {
             try { Voicemail.onState(this@PearInCallService, call) } catch (t: Throwable) { Voicemail.fail(t) }
             if (state == Call.STATE_DISCONNECTED) { why(call); Calls.onGone(call); Calls.changed() }
         }
-        override fun onDetailsChanged(call: Call, d: Call.Details) = Calls.changed()
+        override fun onDetailsChanged(call: Call, d: Call.Details) { Spam.learn(this@PearInCallService, call.number(), d.callerDisplayName); Calls.changed() }
         override fun onParentChanged(call: Call, p: Call?) = Calls.changed()
         override fun onChildrenChanged(call: Call, l: MutableList<Call>?) = Calls.changed()
         override fun onConferenceableCallsChanged(call: Call, l: MutableList<Call>?) = Calls.changed()
@@ -118,13 +121,15 @@ class PearInCallService : InCallService() {
 
     override fun onCallAdded(call: Call) {
         Calls.list.add(call); call.registerCallback(cb); Calls.changed()
-        if (call.state in setOf(Call.STATE_NEW, Call.STATE_DIALING, Call.STATE_CONNECTING, Call.STATE_SELECT_PHONE_ACCOUNT)) ui()
+        // Ringing too: with the screen on, Android shows only a banner instead of the full-screen intent.
+        Spam.learn(this, call.number(), call.details?.callerDisplayName)
+        if (!call.hushed && call.state in setOf(Call.STATE_RINGING, Call.STATE_NEW, Call.STATE_DIALING, Call.STATE_CONNECTING, Call.STATE_SELECT_PHONE_ACCOUNT)) ui()
         try { Voicemail.onAdded(this, call) } catch (t: Throwable) { Voicemail.fail(t) }
     }
     override fun onCallRemoved(call: Call) {
         call.unregisterCallback(cb); Calls.list.remove(call)
         try { Voicemail.onRemoved(call) } catch (t: Throwable) { Voicemail.fail(t) }
-        Calls.onGone(call); if (Calls.list.isEmpty()) Who.clear()
+        Calls.onGone(call); if (Calls.list.isEmpty()) { Who.clear(); Spam.quiet = null }
         Calls.changed()
     }
     override fun onCallAudioStateChanged(s: CallAudioState?) = Calls.changed()
@@ -143,15 +148,16 @@ class PearInCallService : InCallService() {
         val c = Calls.primary()?.takeIf { it.state != Call.STATE_DISCONNECTED }
         if (c == null) { nm.cancel(1); shown = ""; return }
         val ring = c.state == Call.STATE_RINGING; val who = c.who(this); val act = c.state == Call.STATE_ACTIVE
-        val text = when { ring -> "Incoming call"; Voicemail.active && Voicemail.call === c -> "Voicemail recording"; c.state == Call.STATE_HOLDING -> "On hold"; act -> "Call in progress"; else -> "Calling…" }
+        val loud = ring && !c.hushed
+        val text = when { ring -> (c.kind(this)?.text ?: "Incoming call") + if (loud) "" else "  ·  silenced"; Voicemail.active && Voicemail.call === c -> "Voicemail recording"; c.state == Call.STATE_HOLDING -> "On hold"; act -> "Call in progress"; else -> "Calling…" }
         val since = c.details?.connectTimeMillis ?: 0
         val key = "${System.identityHashCode(c)}|$who|$text|$since"; if (key == shown) return
         shown = key
         val ui = PendingIntent.getActivity(this, 0, Intent(this, InCallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         fun act(a: String) = PendingIntent.getBroadcast(this, a.hashCode(), Intent(this, ActionReceiver::class.java).setAction(a), PendingIntent.FLAG_IMMUTABLE)
-        val b = Notification.Builder(this, if (ring) "in" else "on").setSmallIcon(R.drawable.ic_phone).setColor(GREEN).setContentTitle(who)
+        val b = Notification.Builder(this, if (loud) "in" else "on").setSmallIcon(R.drawable.ic_phone).setColor(GREEN).setContentTitle(who)
             .setContentText(text).setCategory(Notification.CATEGORY_CALL).setOngoing(true).setContentIntent(ui).setVisibility(Notification.VISIBILITY_PUBLIC)
-        if (ring) b.setFullScreenIntent(ui, true)
+        if (loud) b.setFullScreenIntent(ui, true)
         if (act && since > 0) b.setUsesChronometer(true).setWhen(since).setShowWhen(true)
         if (ring) b.addAction(Notification.Action.Builder(null, "Answer", act("answer")).build())
         b.addAction(Notification.Action.Builder(null, if (ring) "Decline" else "Hang Up", act(if (ring) "decline" else "end")).build())

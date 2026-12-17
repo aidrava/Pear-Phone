@@ -39,7 +39,7 @@ class MainActivity : Activity() {
     private val people = Runnable { io.execute { val e = People.load(applicationContext); runOnUiThread { peopleErr = e; eachPage { it.data() } } } }
     private val calls = Runnable { io.execute {
         var e: String? = null
-        val l = if (!has(Manifest.permission.READ_CALL_LOG)) { e = "perm"; null } else try { History.load(applicationContext) } catch (t: Throwable) { e = "Could not load recents: ${t.message}"; null }
+        val l = if (!has(Manifest.permission.READ_CALL_LOG)) { e = "perm"; null } else try { History.load(applicationContext).also { l -> l.take(300).forEach { r -> if (r.number.length > 6) Spam.place(applicationContext, r.number) } } } catch (t: Throwable) { e = "Could not load recents: ${t.message}"; null }
         runOnUiThread { historyErr = e; if (l != null) history = l; eachPage { it.data() } }
     } }
     var peopleErr: String? = null; private set
@@ -80,6 +80,7 @@ class MainActivity : Activity() {
         when {
             tel != null -> { select(KEY, true); (pages[KEY] as KeypadPage).set(tel) }
             vm -> select(VM, true)
+            i.getStringExtra("tab") == "spam" -> { select(REC, true); push(SpamPage(this)) }
             i.getStringExtra("tab") == "contacts" -> select(CON, true)
             i.getStringExtra("tab") == "keypad" || i.action == Intent.ACTION_DIAL -> select(KEY, true)
             i.action == Intent.ACTION_VIEW || i.action == Intent.ACTION_CALL_BUTTON -> select(REC, true)

@@ -126,9 +126,11 @@ class RecentsPage(a: MainActivity) : ListPage(a, "Recents") {
             if (rows.isEmpty()) return emptyView(a.historyErr, if (missed) "No Missed Calls" else "No Recents", "Recents")
             val c = rows[i]; val r = v as? PersonRow ?: PersonRow(a, t, true); val hit = People.find(c.number); val name = hit?.first?.name ?: c.cached?.takeIf { it.isNotEmpty() }
             r.reset(); r.title.text = (name ?: if (c.number.isEmpty()) "No Caller ID" else a.fmt(c.number)) + if (c.items.size > 1) " (${c.items.size})" else ""
+            val risk = if (hit == null && c.number.isNotEmpty()) Spam.kind(a, c.number, c.cached) else null
             r.title.setTextColor(if (c.missed) t.red else t.label); r.av.set(name, hit?.first?.thumb)
             r.subIcon.visibility = if (c.items[0].type == CallLog.Calls.OUTGOING_TYPE) View.VISIBLE else View.GONE; r.subIcon.setImageResource(R.drawable.ic_call_made)
-            r.sub.text = hit?.second?.label ?: when (c.items[0].type) { CallLog.Calls.REJECTED_TYPE -> "declined"; CallLog.Calls.BLOCKED_TYPE -> "blocked"; else -> if (c.number.isEmpty()) "hidden number" else "phone" }
+            r.sub.text = hit?.second?.label ?: when (c.items[0].type) { CallLog.Calls.REJECTED_TYPE -> "declined"; CallLog.Calls.BLOCKED_TYPE -> "blocked"; else -> null } ?: if (c.number.isEmpty()) "hidden number" else risk?.text ?: Spam.placeNow(c.number).ifEmpty { "phone" }
+            r.sub.setTextColor(if (risk == Kind.SPAM) t.red else t.sec)
             r.right.text = a.whenText(c.items[0].date)
             r.front.setOnClickListener { if (c.number.isEmpty()) a.toast("This caller hid their number") else a.callNumber(c.number) }
             r.info.setOnClickListener { a.push(CardPage(a, hit?.first, c.number, c)) }
@@ -141,6 +143,7 @@ class RecentsPage(a: MainActivity) : ListPage(a, "Recents") {
         lv.adapter = ad; seg()
         bar.addView(LinearLayout(a).apply { background = round(t.field, a.dp(9).toFloat()); setPadding(a.dp(2), a.dp(2), a.dp(2), a.dp(2)); segs.forEach { addView(it, LinearLayout.LayoutParams(a.dp(84), -1)) } }, FrameLayout.LayoutParams(-2, a.dp(32), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = a.dp(6) })
         small.visibility = View.GONE
+        right.addView(a.iconBtn(R.drawable.ic_shield, "Caller ID and spam") { a.push(SpamPage(a)) }, LinearLayout.LayoutParams(a.dp(46), a.dp(44)))
     }
     override fun data() { rows = if (missed) a.history.filter { it.missed } else a.history; ad.notifyDataSetChanged() }
     override fun shown() { if (a.isDialer()) try { a.telecom.cancelMissedCallsNotification() } catch (_: Throwable) {} }
@@ -239,6 +242,10 @@ class CardPage(a: MainActivity, person: Person?, private val number: String?, pr
         else if (!number.isNullOrEmpty()) { more += cell("Create New Contact") { a.newContact(number) }; more += cell("Add to Existing Contact") { a.addToContact(number) } }
         for (n in nums) more += cell("Copy ${a.fmt(n.number)}") { a.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("number", n.number)) }
         if (more.isNotEmpty()) body.addView(card(*more.toTypedArray()))
+        if (p == null && !number.isNullOrEmpty()) {
+            val k = Spam.kind(a, number, rec?.cached)
+            body.addView(card(cell(if (k == Kind.SPAM || k == Kind.SALES) "Not Spam" else "Report Spam", k?.text, t.red) { Spam.report(a, number, k != Kind.SPAM && k != Kind.SALES); data(); a.toast(if (k == Kind.SPAM || k == Kind.SALES) "Marked as not spam" else "Marked as spam on this phone") }))
+        }
         if (nums.isNotEmpty() && blocked != null) body.addView(card(cell(if (blocked == true) "Unblock Caller" else "Block Caller", null, t.red) { block(nums, blocked != true) }))
         if (emails == null || blocked == null) extra(p, nums)
     }

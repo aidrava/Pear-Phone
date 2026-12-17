@@ -159,7 +159,9 @@ class InCallActivity : Activity() {
         val num = c.number(); val i = if (c.isConf) null else Who.get(this, num); val who = c.who(this)
         if (name.text.toString() != who) name.text = who
         avatar.set(i?.name, i?.photo, 400)
-        val kind = i?.label?.takeIf { i.name != null }
+        val risk = c.kind(this)
+        name.setTextColor(if (risk == Kind.SPAM) RED else android.graphics.Color.WHITE)
+        val kind = i?.label?.takeIf { i.name != null } ?: listOfNotNull(risk?.text, Spam.placeNow(num).takeIf { it.isNotEmpty() && i?.name == null }).joinToString("  ·  ").ifEmpty { null }
         status.text = when {
             vm -> "Voicemail recording"
             ring -> (if (busy) "Incoming call" else kind ?: "Incoming call") + sim(c)
