@@ -1,1 +1,8 @@
-<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_menu_book" android:inset="30%"/>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<group android:scaleX="0.72" android:scaleY="0.72" android:translateX="18" android:translateY="18">
+<path android:pathData="M50,77C40,69 29,67 17,69V33C30,30 41,33 50,41z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="33" android:endX="0" android:endY="77" android:startColor="#FF8FB8" android:endColor="#C455D8"/></aapt:attr></path>
+<path android:pathData="M50,77C60,69 71,67 83,69V33C70,30 59,33 50,41z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="33" android:endX="0" android:endY="77" android:startColor="#8FB2FF" android:endColor="#6A5AF0"/></aapt:attr></path>
+<path android:pathData="M50,41c-8,-8 -8,-16 0,-24c8,8 8,16 0,24z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="17" android:endX="0" android:endY="41" android:startColor="#FFE08A" android:endColor="#FF9F5A"/></aapt:attr></path>
+<path android:strokeColor="#2A1D57" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M50,43V75"/>
+</group>
+</vector>
