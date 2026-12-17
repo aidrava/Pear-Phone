@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sheet_bg">#000000</color>
+    <color name="sheet_card">#1C1C1E</color>
+    <color name="sheet_label">#FFFFFF</color>
+    <color name="sheet_dim">#99EBEBF5</color>
+    <color name="sheet_line">#A6545458</color>
+    <color name="sheet_press">#1AFFFFFF</color>
+    <color name="sheet_blue">#0A84FF</color>
+    <bool name="sheet_light">false</bool>
+</resources>

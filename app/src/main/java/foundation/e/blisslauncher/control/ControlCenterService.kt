@@ -5,7 +5,6 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.bluetooth.BluetoothAdapter
-import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
@@ -16,12 +15,8 @@ import android.graphics.RectF
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.media.MediaMetadata
-import android.media.session.MediaController
-import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.net.wifi.WifiManager
-import android.provider.AlarmClock
-import android.provider.MediaStore
 import android.provider.Settings
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
@@ -36,9 +31,11 @@ import android.widget.ImageView
 import android.widget.TextView
 import foundation.e.blisslauncher.R
 import foundation.e.blisslauncher.core.customviews.BlurBackgroundView
-import foundation.e.blisslauncher.features.notification.NotificationService
 import foundation.e.blisslauncher.glass.GlassPainter
 import foundation.e.blisslauncher.glass.Motion
+import foundation.e.blisslauncher.lock.artOf
+import foundation.e.blisslauncher.lock.nowPlaying
+import foundation.e.blisslauncher.lock.openPlayer
 import kotlin.math.abs
 
 private const val BLUE = 0xFF0A84FF.toInt()
@@ -47,17 +44,17 @@ private const val BLUE = 0xFF0A84FF.toInt()
 @SuppressLint("ClickableViewAccessibility", "MissingPermission")
 class ControlCenterService : AccessibilityService() {
     private val wm by lazy { getSystemService(WindowManager::class.java) }
-    private val audio by lazy { getSystemService(AudioManager::class.java) }
-    private val wifi by lazy { applicationContext.getSystemService(WifiManager::class.java) }
-    private val notif by lazy { getSystemService(NotificationManager::class.java) }
-    private val camera by lazy { getSystemService(CameraManager::class.java) }
+    internal val audio by lazy { getSystemService(AudioManager::class.java) }
+    internal val wifi by lazy { applicationContext.getSystemService(WifiManager::class.java) }
+    internal val notif by lazy { getSystemService(NotificationManager::class.java) }
+    internal val camera by lazy { getSystemService(CameraManager::class.java) }
     private val bt: BluetoothAdapter? by lazy { BluetoothAdapter.getDefaultAdapter() }
     private val d by lazy { resources.displayMetrics.density }
     private var strip: StatusIcons? = null
     private var panel: Panel? = null
     private var leftStrip: View? = null
     private var center: NotificationCenter? = null
-    private var torch = false
+    internal var torch = false
     private val torchCallback =
         object : CameraManager.TorchCallback() {
             override fun onTorchModeChanged(id: String, on: Boolean) {
@@ -82,19 +79,31 @@ class ControlCenterService : AccessibilityService() {
         object : android.content.BroadcastReceiver() {
             override fun onReceive(c: android.content.Context, i: Intent) {
                 if (audio.mode != AudioManager.MODE_NORMAL) return
+                if (i.action == Intent.ACTION_SCREEN_ON) return lock()
                 panel?.settle(false)
                 closeCenter()
-                runCatching {
-                    startActivity(
-                        Intent(c, foundation.e.blisslauncher.lock.LockActivity::class.java)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                    )
-                }
+                lockNow()
             }
         }
 
+    private fun lockNow() {
+        runCatching {
+            startActivity(
+                Intent(this, foundation.e.blisslauncher.lock.LockActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            )
+        }
+    }
+
+    /** Covers the system's lock screen when ours is not there yet: after a restart or when Android removed it. */
+    private fun lock() {
+        if (!foundation.e.blisslauncher.lock.LockActivity.alive && audio.mode == AudioManager.MODE_NORMAL &&
+            getSystemService(android.app.KeyguardManager::class.java).isKeyguardLocked) lockNow()
+    }
+
     override fun onServiceConnected() {
-        registerReceiver(screenOff, android.content.IntentFilter(Intent.ACTION_SCREEN_OFF))
+        registerReceiver(screenOff, android.content.IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_SCREEN_ON) })
+        lock()
         camera.registerTorchCallback(torchCallback, null)
         val v = StatusIcons(this)
         var startY = 0f
@@ -171,17 +180,17 @@ class ControlCenterService : AccessibilityService() {
         panel = null
     }
 
-    private fun open(intent: Intent) {
+    internal fun open(intent: Intent) {
         panel?.settle(false)
         runCatching { startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 
-    private fun media(): MediaController? =
-        runCatching {
-            getSystemService(MediaSessionManager::class.java)
-                .getActiveSessions(ComponentName(this, NotificationService::class.java))
-                .firstOrNull()
-        }.getOrNull()
+    internal fun close() { panel?.settle(false) }
+    internal fun later(ms: Long, block: ControlCenterService.() -> Unit) { android.os.Handler(mainLooper).postDelayed({ block() }, ms) }
+    internal fun write(block: () -> Unit) {
+        if (Settings.System.canWrite(this)) block()
+        else open(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, android.net.Uri.parse("package:$packageName")))
+    }
 
     private fun key(code: Int) {
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
@@ -226,7 +235,12 @@ class ControlCenterService : AccessibilityService() {
             refresh()
         }
 
-        fun refresh() = updates.forEach { it() }
+        fun refresh() = updates.forEach { runCatching(it) }
+
+        // Switches done through root and song changes arrive late.
+        private val tick = object : Runnable { override fun run() { refresh(); postDelayed(this, 1000) } }
+        override fun onAttachedToWindow() { super.onAttachedToWindow(); postDelayed(tick, 1000) }
+        override fun onDetachedFromWindow() { removeCallbacks(tick); super.onDetachedFromWindow() }
 
         fun settle(open: Boolean) {
             anim?.cancel()
@@ -300,14 +314,10 @@ class ControlCenterService : AccessibilityService() {
             val s = (unit * 0.88f).toInt()
             val cell = ((2 * unit + gap) / 2).toInt()
             listOf(
-                button(R.drawable.cc_airplanemode_active, 0xFFFF9F0A.toInt(),
-                    { Settings.Global.getInt(contentResolver, "airplane_mode_on", 0) == 1 }, null) {
-                    open(Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS))
-                },
-                button(R.drawable.cc_signal_cellular_alt, 0xFF30D158.toInt(),
-                    { Settings.Global.getInt(contentResolver, "mobile_data", 0) == 1 }, null) {
-                    open(Intent(Settings.ACTION_DATA_USAGE_SETTINGS))
-                },
+                button(R.drawable.cc_airplanemode_active, 0xFFFF9F0A.toInt(), { Tiles.airplane(this@ControlCenterService) },
+                    Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS)) { Tiles.setAirplane(!Tiles.airplane(this@ControlCenterService)) },
+                button(R.drawable.cc_signal_cellular_alt, 0xFF30D158.toInt(), { Tiles.data(this@ControlCenterService) },
+                    Intent(Settings.ACTION_DATA_USAGE_SETTINGS)) { Tiles.setData(!Tiles.data(this@ControlCenterService)) },
                 button(R.drawable.cc_wifi, BLUE, { wifi.isWifiEnabled }, Intent(Settings.ACTION_WIFI_SETTINGS)) {
                     @Suppress("DEPRECATION")
                     wifi.isWifiEnabled = !wifi.isWifiEnabled
@@ -326,26 +336,16 @@ class ControlCenterService : AccessibilityService() {
             place(net, 0, 0, 2, 2)
             place(mediaTile(), 2, 0, 2, 2)
 
-            place(button(R.drawable.cc_screen_lock_rotation, 0xFFFF453A.toInt(),
-                { Settings.System.getInt(contentResolver, Settings.System.ACCELEROMETER_ROTATION, 0) == 0 }, null) {
-                val on = Settings.System.getInt(contentResolver, Settings.System.ACCELEROMETER_ROTATION, 0)
-                write { Settings.System.putInt(contentResolver, Settings.System.ACCELEROMETER_ROTATION, 1 - on) }
-            }, 0, 2)
-            place(button(R.drawable.cc_dark_mode, 0xFF5E5CE6.toInt(),
-                { notif.currentInterruptionFilter > NotificationManager.INTERRUPTION_FILTER_ALL }, null) {
-                if (!notif.isNotificationPolicyAccessGranted)
-                    open(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
-                else
-                    notif.setInterruptionFilter(
-                        if (notif.currentInterruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL)
-                            NotificationManager.INTERRUPTION_FILTER_PRIORITY
-                        else NotificationManager.INTERRUPTION_FILTER_ALL
-                    )
-            }, 1, 2)
-            place(button(R.drawable.cc_flashlight_on, BLUE, { torch }, null) {
-                runCatching { camera.setTorchMode(camera.cameraIdList[0], !torch) }
-            }, 0, 3)
-            place(button(R.drawable.cc_timer, BLUE, { false }, null) { open(Intent(AlarmClock.ACTION_SHOW_TIMERS)) }, 1, 3)
+            // Four buttons beside the sliders, then full rows for as long as the screen has room.
+            val rows = ((resources.displayMetrics.heightPixels - 80 * d) / (unit + gap)).toInt()
+            foundation.e.blisslauncher.core.Style.tiles(context)
+                .mapNotNull { id -> Tiles.all.firstOrNull { it.id == id && it.has(context) } }
+                .take(4 + (rows - 4).coerceAtLeast(0) * 4)
+                .forEachIndexed { i, t ->
+                    val b = button(t.icon, t.accent, { t.on(this@ControlCenterService) }, t.long?.let(::Intent)) { t.tap(this@ControlCenterService) }
+                    b.contentDescription = t.name
+                    if (i < 4) place(b, i % 2, 2 + i / 2) else place(b, i % 4, 3 + i / 4)
+                }
 
             place(Slider(R.drawable.cc_light_mode,
                 { Settings.System.getInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS, 128) / 255f }) { v ->
@@ -360,19 +360,9 @@ class ControlCenterService : AccessibilityService() {
                 audio.setStreamVolume(AudioManager.STREAM_MUSIC, (v * max + 0.5f).toInt(), 0)
             }, 3, 2, 1, 2)
 
-            place(button(R.drawable.cc_calculate, BLUE, { false }, null) {
-                open(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALCULATOR))
-            }, 0, 4)
-            place(button(R.drawable.cc_photo_camera, BLUE, { false }, null) {
-                open(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
-            }, 1, 4)
-            place(button(R.drawable.cc_settings, BLUE, { false }, null) { open(Intent(Settings.ACTION_SETTINGS)) }, 2, 4)
         }
 
-        private fun write(block: () -> Unit) {
-            if (Settings.System.canWrite(context)) block()
-            else open(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, android.net.Uri.parse("package:$packageName")))
-        }
+        private var shown = ""
 
         private fun mediaTile(): View {
             val box = Glass(34 * d)
@@ -380,17 +370,26 @@ class ControlCenterService : AccessibilityService() {
                 TextView(context).apply {
                     textSize = size
                     setTextColor(color)
-                    gravity = Gravity.CENTER
                     isSingleLine = true
                     ellipsize = android.text.TextUtils.TruncateAt.END
                     box.addView(this, LayoutParams(-1, -2).apply {
                         topMargin = (top * d).toInt()
-                        leftMargin = (14 * d).toInt()
+                        leftMargin = (16 * d).toInt()
                         rightMargin = leftMargin
                     })
                 }
-            val title = text(14f, Color.WHITE, 28f)
-            val artist = text(12f, 0xB3FFFFFF.toInt(), 50f)
+            val art = ImageView(context).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = 8 * d; setColor(0x33FFFFFF) }
+                clipToOutline = true
+                box.addView(this, LayoutParams((40 * d).toInt(), (40 * d).toInt()).apply {
+                    topMargin = (14 * d).toInt()
+                    leftMargin = (16 * d).toInt()
+                })
+            }
+            val title = text(13f, Color.WHITE, 58f)
+            val artist = text(12f, 0xB3FFFFFF.toInt(), 75f)
+            box.setOnClickListener { nowPlaying(context)?.let { m -> settle(false); openPlayer(context, m) } }
             fun control(icon: Int, g: Int, code: Int) =
                 ImageView(context).apply {
                     setImageResource(icon)
@@ -399,8 +398,8 @@ class ControlCenterService : AccessibilityService() {
                     pressable(this)
                     setOnClickListener { key(code) }
                     box.addView(this, LayoutParams((44 * d).toInt(), (44 * d).toInt(), Gravity.BOTTOM or g).apply {
-                        bottomMargin = (18 * d).toInt()
-                        leftMargin = (8 * d).toInt()
+                        bottomMargin = (6 * d).toInt()
+                        leftMargin = (6 * d).toInt()
                         rightMargin = leftMargin
                     })
                 }
@@ -408,9 +407,21 @@ class ControlCenterService : AccessibilityService() {
             val play = control(R.drawable.cc_play_arrow, Gravity.CENTER_HORIZONTAL, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
             control(R.drawable.cc_skip_next, Gravity.END, KeyEvent.KEYCODE_MEDIA_NEXT)
             updates += {
-                val m = media()
-                title.text = m?.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE) ?: "Not Playing"
-                artist.text = m?.metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()
+                val m = nowPlaying(context)
+                val t = m?.metadata?.description?.title ?: if (m != null) "Playing" else "Not Playing"
+                val by = m?.metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: m?.metadata?.description?.subtitle ?: ""
+                // Covers often arrive a moment after the title.
+                val cover = m?.metadata?.let { it.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART) ?: it.getBitmap(MediaMetadata.METADATA_KEY_ART) }
+                val now = "$t|$by|${m?.packageName}|${cover?.generationId}"
+                if (now != shown) {
+                    shown = now
+                    title.text = t
+                    artist.text = by
+                    val none = m == null
+                    val p = if (none) (9 * d).toInt() else 0
+                    art.setPadding(p, p, p, p)
+                    if (none) art.setImageResource(R.drawable.cc_music_note) else art.setImageDrawable(artOf(context, m!!))
+                }
                 play.setImageResource(
                     if (m?.playbackState?.state == PlaybackState.STATE_PLAYING) R.drawable.cc_pause
                     else R.drawable.cc_play_arrow
@@ -448,6 +459,7 @@ class ControlCenterService : AccessibilityService() {
         private val disc = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
         var active = false
             set(v) {
+                if (field == v) return
                 field = v
                 if (v) glyph.setColorFilter(accent) else glyph.setColorFilter(Color.WHITE)
                 invalidate()

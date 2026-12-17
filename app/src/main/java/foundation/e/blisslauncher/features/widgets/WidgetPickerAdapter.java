@@ -48,7 +48,8 @@ public class WidgetPickerAdapter extends RecyclerView.Adapter<WidgetPickerAdapte
     @Override
     public void onBindViewHolder(@NonNull WidgetsViewHolder widgetsViewHolder, int i) {
         Item info = mItems.get(i);
-        widgetsViewHolder.icon.setImageDrawable(info.icon);
+        foundation.e.blisslauncher.core.Style.setIcon(widgetsViewHolder.icon, info.packageName, info.icon);
+        widgetsViewHolder.app.setText(info.app);
         widgetsViewHolder.label.setText(info.label);
     }
 
@@ -66,17 +67,20 @@ public class WidgetPickerAdapter extends RecyclerView.Adapter<WidgetPickerAdapte
 
         ImageView icon;
         TextView label;
+        TextView app;
 
         public WidgetsViewHolder(@NonNull View itemView) {
             super(itemView);
             icon = itemView.findViewById(R.id.widget_icon);
             label = itemView.findViewById(R.id.widget_label);
+            app = itemView.findViewById(R.id.widget_app);
         }
     }
 
     public static class Item {
         public UserHandle profile;
         CharSequence label;
+        CharSequence app = "";
         Drawable icon;
         String packageName;
         String className;

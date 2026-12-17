@@ -17,8 +17,11 @@ import android.widget.TextView
 import foundation.e.blisslauncher.core.customviews.BlurBackgroundView
 import foundation.e.blisslauncher.features.notification.NotificationService
 import foundation.e.blisslauncher.glass.Motion
+import foundation.e.blisslauncher.lock.MediaCard
 import foundation.e.blisslauncher.lock.NotificationCard
 import foundation.e.blisslauncher.lock.hidePrivate
+import foundation.e.blisslauncher.lock.nowPlaying
+import foundation.e.blisslauncher.lock.openPlayer
 import foundation.e.blisslauncher.lock.visibleNotifications
 
 /** iOS-style Notification Centre: slides down with the finger from the top-left edge, swipe up to close. */
@@ -48,12 +51,12 @@ class NotificationCenter(c: Context, private val gone: () -> Unit) : FrameLayout
         back.foreground = ColorDrawable(0x73000000)
         addView(sheet, -1, -1)
         fun px(v: Int) = (v * d).toInt()
-        fun clock(f: String, size: Float, top: Int) = sheet.addView(TextClock(c).apply {
-            format12Hour = f; format24Hour = f; textSize = size; gravity = Gravity.CENTER; includeFontPadding = false
+        fun clock(f: String, size: Float, top: Int, f24: String = f) = sheet.addView(TextClock(c).apply {
+            format12Hour = f; format24Hour = f24; textSize = size; gravity = Gravity.CENTER; includeFontPadding = false
             setTextColor(Color.WHITE); typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
         }, LayoutParams(-1, -2).apply { topMargin = px(top) })
         clock("EEEE d MMMM", 18f, 52)
-        clock(if (android.text.format.DateFormat.is24HourFormat(c)) "H:mm" else "h:mm", 76f, 76)
+        clock("h:mm", 76f, 76, "H:mm")
         sheet.addView(TextView(c).apply {
             text = "Notification Centre"; textSize = 20f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
         }, LayoutParams(-2, -2).apply { topMargin = px(186); leftMargin = px(18) })
@@ -66,8 +69,10 @@ class NotificationCenter(c: Context, private val gone: () -> Unit) : FrameLayout
         sheet.addView(scroll, LayoutParams(-1, -1).apply { topMargin = px(216); bottomMargin = px(40); leftMargin = px(12); rightMargin = px(12) })
         val all = visibleNotifications()
         val hide = hidePrivate(c)
+        val media = nowPlaying(c)
+        media?.let { m -> list.addView(MediaCard(c, m) { settle(false); openPlayer(c, m) }) }
         all.forEach { n -> list.addView(NotificationCard(c, n, hide) { settle(false); runCatching { n.notification.contentIntent?.send() } }) }
-        if (all.isEmpty()) list.addView(TextView(c).apply {
+        if (all.isEmpty() && media == null) list.addView(TextView(c).apply {
             text = "No Notifications"; textSize = 16f; gravity = Gravity.CENTER; setTextColor(0x99FFFFFF.toInt()); setPadding(0, px(60), 0, 0)
         })
         progress = 0f

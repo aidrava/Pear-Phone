@@ -9,7 +9,6 @@ import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.widget.Toast;
 
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import foundation.e.blisslauncher.BlissLauncher;
@@ -49,7 +48,7 @@ public class WidgetsActivity extends Activity implements AddedWidgetsAdapter.OnA
         addedWidgets.setLayoutManager(new LinearLayoutManager(this));
         addedWidgets.setHasFixedSize(false);
         addedWidgets.setNestedScrollingEnabled(false);
-        addedWidgets.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+        addedWidgets.addItemDecoration(WidgetPicker.line(this));
 
         DisplayMetrics metrics = new DisplayMetrics();
         getWindowManager().getDefaultDisplay().getMetrics(metrics);
@@ -59,6 +58,7 @@ public class WidgetsActivity extends Activity implements AddedWidgetsAdapter.OnA
 
         refreshRecyclerView();
 
+        findViewById(R.id.sheet_back).setOnClickListener(view -> finish());
         findViewById(R.id.add_widget_button).setOnClickListener(view -> selectWidget());
     }
 
@@ -149,6 +149,10 @@ public class WidgetsActivity extends Activity implements AddedWidgetsAdapter.OnA
         Bundle extras = data.getExtras();
         int appWidgetId = extras.getInt(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
         AppWidgetProviderInfo appWidgetInfo = mAppWidgetManager.getAppWidgetInfo(appWidgetId);
+        if (appWidgetInfo == null) {
+            mAppWidgetHost.deleteAppWidgetId(appWidgetId);
+            return;
+        }
         RoundedWidgetView hostView = (RoundedWidgetView) mAppWidgetHost.createView(getApplicationContext(), appWidgetId,
                 appWidgetInfo);
         hostView.setAppWidget(appWidgetId, appWidgetInfo);

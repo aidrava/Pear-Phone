@@ -63,6 +63,9 @@ public class AppProvider {
     /** Represents all shortcuts which user has created. */
     private Map<String, ShortcutInfoCompat> mShortcutInfoCompats;
 
+    /** The next list replaces a home screen that is already drawn. */
+    public static volatile boolean redraw = false;
+
     private boolean appsLoaded = false;
     private boolean shortcutsLoaded = false;
     private boolean databaseLoaded = false;
@@ -259,6 +262,14 @@ public class AppProvider {
 
     private synchronized void handleAllProviderLoaded() {
         if (appsLoaded && shortcutsLoaded && databaseLoaded) {
+            if (listIncomplete() && retries++ < 15) {
+                android.util.Log.w("PearLayout", "app list incomplete, asking again: " + mApplicationItems.size());
+                appsLoaded = false;
+                new android.os.Handler(android.os.Looper.getMainLooper())
+                        .postDelayed(() -> initializeAppLoading(new LoadAppsTask()), 1000);
+                return;
+            }
+            retries = 0;
             if (mDatabaseItems == null || mDatabaseItems.size() <= 0) {
                 mLauncherItems = prepareDefaultLauncherItems();
             } else {
@@ -301,7 +312,10 @@ public class AppProvider {
                         applicationItem.icon = getContext().getDrawable(R.drawable.default_icon);
                         applicationItem.isDisabled = true;
                     } else {
-                        DatabaseManager.getManager(mContext).removeLauncherItem(databaseItem.id);
+                        // The app list can be incomplete for a while after a restart: forget a place only when the app is gone.
+                        if (isGone(databaseItem.packageName))
+                            DatabaseManager.getManager(mContext).removeLauncherItem(databaseItem.id);
+                        else android.util.Log.w("PearLayout", "not listed, place kept: " + databaseItem.id);
                         continue;
                     }
                 }
@@ -372,6 +386,8 @@ public class AppProvider {
                 for (LauncherItem d : mDatabaseItems)
                     onlyHidden |= folderItem.id.equals(String.valueOf(d.container))
                             && foundation.e.blisslauncher.core.HiddenApps.has(mContext, d.packageName);
+                for (LauncherItem d : mDatabaseItems)
+                    onlyHidden |= folderItem.id.equals(String.valueOf(d.container)) && !isGone(d.packageName);
                 if (!onlyHidden) DatabaseManager.getManager(mContext).removeLauncherItem(folderItem.id);
                 mLauncherItems.remove(itemIndex);
             } else {
@@ -387,6 +403,32 @@ public class AppProvider {
         });
         mLauncherItems.addAll(mutableList);
         return mLauncherItems;
+    }
+
+    private int retries;
+
+    /** Just after a restart Android may list no apps or only some; drawing then would reshuffle the home screen. */
+    private boolean listIncomplete() {
+        if (mApplicationItems == null || mApplicationItems.isEmpty()) return true;
+        if (mDatabaseItems == null) return false;
+        HashSet<String> listed = new HashSet<>();
+        for (ApplicationItem a : mApplicationItems.values()) listed.add(a.packageName);
+        for (LauncherItem d : mDatabaseItems)
+            if (d.itemType == Constants.ITEM_TYPE_APPLICATION && d.packageName != null && !listed.contains(d.packageName)
+                    && !DISABLED_PACKAGES.contains(d.packageName)
+                    && !foundation.e.blisslauncher.core.HiddenApps.has(mContext, d.packageName)
+                    && mContext.getPackageManager().getLaunchIntentForPackage(d.packageName) != null) return true;
+        return false;
+    }
+
+    private boolean isGone(String pkg) {
+        if (pkg == null || android.os.SystemClock.elapsedRealtime() < 180_000) return false;
+        try {
+            mContext.getPackageManager().getPackageInfo(pkg, 0);
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            return true;
+        }
     }
 
     private boolean isAppOnSdcard(String packageName, UserHandle userHandle) {

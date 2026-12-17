@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -27,6 +28,7 @@ import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import android.view.View
 import foundation.e.blisslauncher.R
+import foundation.e.blisslauncher.core.Style
 import java.io.OutputStream
 import kotlin.concurrent.thread
 import kotlin.math.cos
@@ -41,6 +43,7 @@ class StatusIcons(c: Context) : View(c) {
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.create("sans-serif-medium", Typeface.BOLD); textAlign = Paint.Align.CENTER }
     private val path = Path()
     private val r = RectF()
+    private val box = android.graphics.Rect()
     private val wifi = c.applicationContext.getSystemService(WifiManager::class.java)
     private val net = c.getSystemService(ConnectivityManager::class.java)
     private val power = c.getSystemService(PowerManager::class.java)
@@ -59,6 +62,11 @@ class StatusIcons(c: Context) : View(c) {
     private var charging = false
     private var tel: TelephonyManager? = null
     private var sub = -2
+    private var percent = true
+    private var network = true
+    private val style = Style.prefs(c)
+    private val styled = SharedPreferences.OnSharedPreferenceChangeListener { _, k -> if (k == null || k.startsWith("bar:")) look() }
+    private fun look() { percent = Style.bar(context, "percent"); network = Style.bar(context, "network"); postInvalidate() }
 
     private val phone = object : PhoneStateListener() {
         override fun onSignalStrengthsChanged(s: SignalStrength) { bars = s.level; invalidate() }
@@ -101,6 +109,7 @@ class StatusIcons(c: Context) : View(c) {
             addAction(SubscriptionManager.ACTION_DEFAULT_SUBSCRIPTION_CHANGED)
         })
         net.registerDefaultNetworkCallback(networks)
+        style.registerOnSharedPreferenceChangeListener(styled); look()
         listen()
         start()
     }
@@ -109,6 +118,7 @@ class StatusIcons(c: Context) : View(c) {
         stopped = true
         context.unregisterReceiver(rx)
         net.unregisterNetworkCallback(networks)
+        style.unregisterOnSharedPreferenceChangeListener(styled)
         tel?.listen(phone, PhoneStateListener.LISTEN_NONE)
         runCatching { out?.close() }
         helper?.destroy()
@@ -165,7 +175,7 @@ class StatusIcons(c: Context) : View(c) {
         var x = width - 13 * d
         x = battery(c, x, mid) - 5 * d
         if (onWifi) x = wifi(c, x, mid) - 5 * d
-        else if (label.isNotEmpty()) {
+        else if (network && label.isNotEmpty()) {
             text.textSize = 12 * d; text.color = paint(true).color
             val w = text.measureText(label)
             c.drawText(label, x - w / 2, mid + 4.3f * d, text)
@@ -226,9 +236,23 @@ class StatusIcons(c: Context) : View(c) {
         p.color = fill
         c.drawRect(l, r.top, l + w * level / 100f, r.bottom, p)
         c.restoreToCount(s)
-        text.textSize = 9.6f * d
+        if (!percent) {
+            if (charging) { // bolt
+                val x = l + w / 2
+                path.reset()
+                floatArrayOf(1.2f, -5f, -3.6f, .8f, -.6f, .8f, -1.2f, 5f, 3.6f, -.8f, .6f, -.8f).let { b ->
+                    path.moveTo(x + b[0] * d, mid + b[1] * d)
+                    for (i in 2 until b.size step 2) path.lineTo(x + b[i] * d, mid + b[i + 1] * d)
+                }
+                path.close()
+                c.drawPath(path, p.apply { color = Color.WHITE })
+            }
+            return l
+        }
+        text.textSize = (if (level > 99) 8f else 8.8f) * d
         text.color = if (fill == Color.WHITE || fill == 0xFFFFCC00.toInt()) Color.BLACK else Color.WHITE
-        c.drawText(level.toString(), l + w / 2, mid + 3.4f * d, text)
+        val s2 = level.toString(); text.getTextBounds(s2, 0, s2.length, box)
+        c.drawText(s2, l + w / 2, mid - box.exactCenterY(), text) // centre of the digits, not of the line
         return l
     }
 }

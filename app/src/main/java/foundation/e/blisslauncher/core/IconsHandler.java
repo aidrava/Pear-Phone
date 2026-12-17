@@ -165,7 +165,10 @@ public class IconsHandler {
 
         ComponentName componentName = activityInfo.getComponentName();
         // Private per-app overrides pushed by icons.py
-        File own = new File(ctx.getExternalFilesDir("icons"), componentName.getPackageName() + ".png");
+        File own = Style.icon(ctx, componentName.getClassName()); // chosen in Settings, for one of several apps in a package
+        if (!own.isFile()) own = Style.icon(ctx, componentName.getPackageName()); // chosen in Settings
+        if (!own.isFile()) own = new File(ctx.getExternalFilesDir("icons"), componentName.getClassName() + ".png"); // one of several apps in a package
+        if (!own.isFile()) own = new File(ctx.getExternalFilesDir("icons"), componentName.getPackageName() + ".png");
         Bitmap ownIcon = own.isFile() ? android.graphics.BitmapFactory.decodeFile(own.getPath()) : null;
         if (ownIcon != null) {
             return getBadgedIcon(new AdaptiveIconGenerator(ctx, new BitmapDrawable(ctx.getResources(), ownIcon))
@@ -177,7 +180,10 @@ public class IconsHandler {
             if (id > 0) {
                 // noinspection deprecation: Resources.getDrawable(int, Theme) requires SDK 21+
                 try {
-                    return getBadgedIcon(iconPackres.getDrawable(id), activityInfo.getUser());
+                    Drawable packed = iconPackres.getDrawable(id);
+                    // Pack icons are squircles already; other shapes need their corners filled or cut.
+                    if (foundation.e.blisslauncher.core.utils.AdaptiveIconUtils.mask != null) packed = convertIcon(packed);
+                    return getBadgedIcon(packed, activityInfo.getUser());
                 } catch (Resources.NotFoundException e) {
                     // Unable to load icon, keep going.
                     e.printStackTrace();

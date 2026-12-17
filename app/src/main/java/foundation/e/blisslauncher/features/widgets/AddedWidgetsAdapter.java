@@ -49,7 +49,9 @@ public class AddedWidgetsAdapter extends RecyclerView.Adapter<AddedWidgetsAdapte
     @Override
     public void onBindViewHolder(@NonNull WidgetsViewHolder widgetsViewHolder, int i) {
         AppWidgetProviderInfo info = mAppWidgetProviderInfos.get(i).info;
-        widgetsViewHolder.icon.setImageDrawable(info.loadIcon(mContext, mDensity));
+        String pkg = info.provider.getPackageName();
+        foundation.e.blisslauncher.core.Style.setIcon(widgetsViewHolder.icon, pkg, info.loadIcon(mContext, mDensity));
+        widgetsViewHolder.app.setText(foundation.e.blisslauncher.core.Style.appName(mContext, pkg));
         widgetsViewHolder.label.setText(info.loadLabel(mContext.getPackageManager()));
     }
 
@@ -67,12 +69,14 @@ public class AddedWidgetsAdapter extends RecyclerView.Adapter<AddedWidgetsAdapte
 
         ImageView icon;
         TextView label;
+        TextView app;
         ImageView actionBtn;
 
         public WidgetsViewHolder(@NonNull View itemView) {
             super(itemView);
             icon = itemView.findViewById(R.id.widget_icon);
             label = itemView.findViewById(R.id.widget_label);
+            app = itemView.findViewById(R.id.widget_app);
             actionBtn = itemView.findViewById(R.id.action_image_view);
         }
     }

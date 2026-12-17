@@ -54,6 +54,7 @@ class LockActivity : Activity() {
 
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
+        alive = true
         setShowWhenLocked(true)
         window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
         content = FrameLayout(this)
@@ -74,17 +75,25 @@ class LockActivity : Activity() {
         fill()
     }
 
+    override fun onNewIntent(i: Intent) {
+        super.onNewIntent(i)
+        if (i.getBooleanExtra("unlock", false)) content.post { unlock() }
+    }
+
     override fun onDestroy() {
+        alive = false
         unregisterReceiver(present)
         camera.unregisterTorchCallback(torchCallback)
         NotificationService.sListener = null
         super.onDestroy()
     }
 
+    companion object { @Volatile var alive = false }
+
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() = Unit
 
-    private fun close() { finish(); overridePendingTransition(0, android.R.anim.fade_out) }
+    private fun close() { alive = false; finish(); overridePendingTransition(0, android.R.anim.fade_out) }
 
     private fun unlock(then: Intent? = null) {
         if (leaving) return
@@ -113,15 +122,15 @@ class LockActivity : Activity() {
             content.addView(v, FrameLayout.LayoutParams(w, h, g).apply {
                 topMargin = px(top); bottomMargin = px(bottom); leftMargin = px(side); rightMargin = px(side)
             })
-        fun clock(format: String, size: Float, face: String) = TextClock(this).apply {
-            format12Hour = format; format24Hour = format
+        fun clock(format: String, format24: String, size: Float, face: String) = TextClock(this).apply {
+            format12Hour = format; format24Hour = format24
             textSize = size; setTextColor(Color.WHITE); typeface = Typeface.create(face, Typeface.NORMAL)
             includeFontPadding = false; gravity = Gravity.CENTER
             setShadowLayer(6 * d, 0f, d, 0x40000000)
         }
         add(ImageView(this).apply { setImageResource(R.drawable.lock_glyph) }, px(22), px(22), Gravity.TOP or Gravity.CENTER_HORIZONTAL, 44)
-        add(clock("EEEE d MMMM", 20f, "sans-serif-medium"), -1, -2, Gravity.TOP, 78)
-        add(clock(if (android.text.format.DateFormat.is24HourFormat(this)) "H:mm" else "h:mm", 92f, "sans-serif-medium"), -1, -2, Gravity.TOP, 102)
+        add(clock("EEEE d MMMM", "EEEE d MMMM", 20f, "sans-serif-medium"), -1, -2, Gravity.TOP, 78)
+        add(clock("h:mm", "H:mm", 92f, "sans-serif-medium"), -1, -2, Gravity.TOP, 102)
         cards = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.BOTTOM }
         add(cards, -1, -2, Gravity.BOTTOM, 0, 124, 12)
         light = Round(R.drawable.cc_flashlight_on) { runCatching { camera.setTorchMode(camera.cameraIdList[0], !torch) } }
@@ -137,23 +146,26 @@ class LockActivity : Activity() {
     private fun fill() {
         cards.removeAllViews()
         val hide = hidePrivate(this)
+        nowPlaying(this)?.let { m -> cards.addView(MediaCard(this, m) { leave { openPlayer(this, m) } }) }
         if (Settings.Secure.getInt(contentResolver, "lock_screen_show_notifications", 1) == 0) return
-        visibleNotifications().take(4).forEach { cards.addView(card(it, hide)) }
+        visibleNotifications().take(if (cards.childCount > 0) 2 else 4).forEachIndexed { i, n -> cards.addView(card(n, hide), i) }
     }
 
     private fun card(n: StatusBarNotification, hide: Boolean): View =
-        NotificationCard(this, n, hide) {
-            if (!leaving) {
-                leaving = true
-                val go = { runCatching { n.notification.contentIntent?.send() }; close() }
-                if (!guard.isKeyguardLocked) go()
-                else guard.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
-                    override fun onDismissSucceeded() { go() }
-                    override fun onDismissCancelled() = back()
-                    override fun onDismissError() = back()
-                })
-            }
-        }
+        NotificationCard(this, n, hide) { leave { n.notification.contentIntent?.send() } }
+
+    /** Unlocks if needed, runs [then] and closes. */
+    private fun leave(then: () -> Unit) {
+        if (leaving) return
+        leaving = true
+        val go = { runCatching(then); close() }
+        if (!guard.isKeyguardLocked) return go()
+        guard.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
+            override fun onDismissSucceeded() { go() }
+            override fun onDismissCancelled() = back()
+            override fun onDismissError() = back()
+        })
+    }
 
     /** Follows the finger upwards; a long enough or fast swipe unlocks. */
     private inner class Root(c: Context) : FrameLayout(c) {

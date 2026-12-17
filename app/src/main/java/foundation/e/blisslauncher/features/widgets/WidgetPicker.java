@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
@@ -12,7 +13,6 @@ import android.os.Bundle;
 import android.os.Parcelable;
 import android.util.DisplayMetrics;
 import android.widget.Toast;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import foundation.e.blisslauncher.R;
@@ -69,8 +69,8 @@ public class WidgetPicker extends Activity implements WidgetPickerAdapter.OnClic
         setContentView(R.layout.activity_widget_picker);
         RecyclerView recyclerView = findViewById(R.id.all_widgets_recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setHasFixedSize(true);
-        recyclerView.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+        recyclerView.addItemDecoration(line(this));
+        findViewById(R.id.sheet_back).setOnClickListener(v -> finish());
         WidgetPickerAdapter adapter = new WidgetPickerAdapter(this);
         recyclerView.setAdapter(adapter);
         List<WidgetPickerAdapter.Item> items = new ArrayList<>();
@@ -79,10 +79,26 @@ public class WidgetPicker extends Activity implements WidgetPickerAdapter.OnClic
             Collator mCollator = Collator.getInstance();
 
             public int compare(WidgetPickerAdapter.Item lhs, WidgetPickerAdapter.Item rhs) {
-                return mCollator.compare(lhs.getLabel(), rhs.getLabel());
+                int app = mCollator.compare(lhs.app.toString(), rhs.app.toString());
+                return app != 0 ? app : mCollator.compare(lhs.getLabel().toString(), rhs.getLabel().toString());
             }
         });
         adapter.setItems(items);
+    }
+
+    static RecyclerView.ItemDecoration line(Context c) {
+        android.graphics.drawable.Drawable d = c.getDrawable(R.drawable.sheet_line);
+        return new RecyclerView.ItemDecoration() {
+            @Override
+            public void onDrawOver(android.graphics.Canvas g, RecyclerView v, RecyclerView.State s) {
+                for (int i = 0; i < v.getChildCount(); i++) {
+                    android.view.View row = v.getChildAt(i);
+                    if (v.getChildAdapterPosition(row) == s.getItemCount() - 1) continue;
+                    d.setBounds(0, row.getBottom() - 1, v.getWidth(), row.getBottom());
+                    d.draw(g);
+                }
+            }
+        };
     }
 
     private void putInstalledAppWidgets(List<WidgetPickerAdapter.Item> items) {
@@ -139,6 +155,7 @@ public class WidgetPicker extends Activity implements WidgetPickerAdapter.OnClic
         WidgetPickerAdapter.Item item = new WidgetPickerAdapter.Item(label, icon);
         item.packageName = info.provider.getPackageName();
         item.className = info.provider.getClassName();
+        item.app = foundation.e.blisslauncher.core.Style.appName(this, item.packageName);
         item.profile = info.getProfile();
         return item;
     }
@@ -165,10 +182,11 @@ public class WidgetPicker extends Activity implements WidgetPickerAdapter.OnClic
                     permissionIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, mAppWidgetId);
                     permissionIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER,
                             new ComponentName(item.packageName, item.className));
-                    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE, item.profile);
+                    permissionIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER_PROFILE, item.profile);
                     // TODO: we need to make sure that this accounts for the options bundle.
                     // intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_OPTIONS, options);
                     startActivityForResult(permissionIntent, REQUEST_BIND_APPWIDGET);
+                    return; // finish in onActivityResult, after the user has answered
                 }
 
             } catch (IllegalArgumentException e) {

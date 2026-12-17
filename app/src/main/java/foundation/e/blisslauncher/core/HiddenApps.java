@@ -9,8 +9,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import foundation.e.blisslauncher.core.events.EventRelay;
-import foundation.e.blisslauncher.core.events.ForceReloadEvent;
+import foundation.e.blisslauncher.BlissLauncher;
 import foundation.e.blisslauncher.features.launcher.AppProvider;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -36,6 +35,27 @@ public class HiddenApps extends ContentProvider {
         return get(c).contains(pkg);
     }
 
+    private static boolean icons;
+
+    private static void redraw(Context app, boolean withIcons) {
+        UI.post(() -> {
+            icons |= withIcons;
+            UI.removeCallbacksAndMessages(app);
+            UI.postAtTime(() -> {
+                if (icons) {
+                    BlissLauncher b = BlissLauncher.getApplication(app);
+                    b.getIconsHandler().clearAll();
+                    b.resetIconsHandler();
+                    DeviceProfile.path = b.getDeviceProfile().getRoundedCornerPath(b.getDeviceProfile().iconSizePx);
+                    icons = false;
+                }
+                // Not a ForceReloadEvent: it gets lost when an older LauncherActivity was destroyed after the new one started.
+                AppProvider.redraw = true;
+                AppProvider.getInstance(app).reload(true);
+            }, app, android.os.SystemClock.uptimeMillis() + 600);
+        });
+    }
+
     @Override
     public Bundle call(String method, String arg, Bundle extras) {
         Context c = getContext();
@@ -51,19 +71,23 @@ public class HiddenApps extends ContentProvider {
                 prefs(c).edit().putStringSet(KEY, s).commit();
             }
             Context app = c.getApplicationContext();
-            UI.removeCallbacksAndMessages(null);
-            UI.postDelayed(() -> {
-                AppProvider.getInstance(app).reload(true);
-                // A home screen that is already drawn ignores list updates until it gets this.
-                EventRelay.getInstance().push(new ForceReloadEvent());
-            }, 600);
+            redraw(app, false);
+        } else if (!"list".equals(method)) {
+            try {
+                Bundle b = Style.call(c, method, arg, extras);
+                if (b != null && b.getBoolean("changed")) redraw(c.getApplicationContext(), true);
+                if (b != null) return b;
+            } catch (Exception e) {
+                android.util.Log.w("PearStyle", method + ": " + e);
+                return null;
+            }
         }
         Bundle b = new Bundle();
         b.putStringArrayList(KEY, new ArrayList<>(get(c)));
         return b;
     }
 
-    @Override public boolean onCreate() { return true; }
+    @Override public boolean onCreate() { Style.load(getContext()); return true; }
     @Override public Cursor query(Uri u, String[] p, String s, String[] a, String o) { return null; }
     @Override public String getType(Uri u) { return null; }
     @Override public Uri insert(Uri u, ContentValues v) { return null; }

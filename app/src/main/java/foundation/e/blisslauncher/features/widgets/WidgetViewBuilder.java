@@ -26,8 +26,13 @@ public class WidgetViewBuilder {
         roundedWidgetView.post(
                 () -> updateWidgetOption(launcherActivity, roundedWidgetView, roundedWidgetView.getAppWidgetInfo()));
 
+        // Most widgets fill the height they are given and collapse with WRAP_CONTENT, so start from their own minimum.
+        AppWidgetProviderInfo provider = roundedWidgetView.getAppWidgetInfo();
+        boolean own = provider == null || provider.provider.getPackageName().equals(launcherActivity.getPackageName());
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
+                own ? LinearLayout.LayoutParams.WRAP_CONTENT
+                        : Math.max(provider.minHeight,
+                                (int) (64 * launcherActivity.getResources().getDisplayMetrics().density)));
         int margin = launcherActivity.getResources().getDimensionPixelSize(R.dimen.widget_margin);
         layoutParams.setMargins(0, margin, 0, margin);
         roundedWidgetView.setLayoutParams(layoutParams);
@@ -49,13 +54,15 @@ public class WidgetViewBuilder {
     private static void updateWidgetOption(Context context, RoundedWidgetView roundedWidgetView,
             AppWidgetProviderInfo info) {
         Bundle newOps = new Bundle();
-        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,
-                BlissLauncher.getApplication(context).getDeviceProfile().getMaxWidgetWidth());
-        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,
-                BlissLauncher.getApplication(context).getDeviceProfile().getMaxWidgetWidth());
-        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, info.minHeight);
-        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,
-                BlissLauncher.getApplication(context).getDeviceProfile().getMaxWidgetHeight());
+        // These options are in dp, the launcher's own sizes in px.
+        float density = context.getResources().getDisplayMetrics().density;
+        int width = (int) (BlissLauncher.getApplication(context).getDeviceProfile().getMaxWidgetWidth() / density);
+        int height = (int) ((roundedWidgetView.getHeight() > 0 ? roundedWidgetView.getHeight() : info.minHeight)
+                / density);
+        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, width);
+        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, width);
+        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, height);
+        newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, height);
         newOps.putBoolean(WIDGET_OPTION_DARK_TEXT, ThemesKt.isWorkspaceDarkText(context));
         roundedWidgetView.updateAppWidgetOptions(newOps);
     }

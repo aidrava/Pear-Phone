@@ -53,8 +53,9 @@ public class EventRelay {
             this.observer.complete();
     }
 
-    public void unsubscribe() {
-        if (this.observer != null) {
+    /** Only its own observer: a new activity may already have subscribed when the old one is destroyed. */
+    public void unsubscribe(EventsObserver<Event> mine) {
+        if (this.observer != null && this.observer == mine) {
             observer.clear();
             observer = null;
         }

@@ -221,6 +221,7 @@ public class LauncherActivity extends AppCompatActivity
     private boolean isDragging;
     private BlissDragShadowBuilder dragShadowBuilder;
     private boolean allAppsDisplayed;
+    private EventsObserverImpl eventsObserver;
     private boolean forceRefreshSuggestedApps = false;
 
     private List<ApplicationItem> mSuggestedApps = new ArrayList<>();
@@ -407,13 +408,15 @@ public class LauncherActivity extends AppCompatActivity
 
     private void createOrUpdateIconGrid() {
         getCompositeDisposable().add(BlissLauncher.getApplication(this).getAppProvider().getAppsRepository()
-                .getAppsRelay().distinctUntilChanged().observeOn(AndroidSchedulers.mainThread())
+                .getAppsRelay().distinctUntilChanged((a, b) -> a == b).observeOn(AndroidSchedulers.mainThread())
                 .subscribeWith(new DisposableObserver<List<LauncherItem>>() {
                     @Override
                     public void onNext(List<LauncherItem> launcherItems) {
                         if (launcherItems == null || launcherItems.size() <= 0) {
                             BlissLauncher.getApplication(LauncherActivity.this).getAppProvider().reload(true);
-                        } else if (!allAppsDisplayed) {
+                        } else if (!allAppsDisplayed || AppProvider.redraw) { // redraw: icons, names or hidden apps changed
+                            AppProvider.redraw = false;
+                            if (mFolderWindowContainer.getVisibility() == View.VISIBLE) returnToHomeScreen();
                             showApps(launcherItems);
                         }
                     }
@@ -507,6 +510,12 @@ public class LauncherActivity extends AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
+        // "Home" on our lock screen (swipe from the bottom edge) would uncover the system's lock screen.
+        if (foundation.e.blisslauncher.lock.LockActivity.Companion.getAlive()
+                && getSystemService(android.app.KeyguardManager.class).isKeyguardLocked()
+                && getSystemService(android.os.PowerManager.class).isInteractive())
+            startActivity(new Intent(this, foundation.e.blisslauncher.lock.LockActivity.class).putExtra("unlock", true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION));
 
         if (!Preferences.shouldAskForNotificationAccess(this)) {
             if (Preferences.shouldShowNotificationDialog(this)) {
@@ -575,6 +584,7 @@ public class LauncherActivity extends AppCompatActivity
     @Override
     protected void onStop() {
         super.onStop();
+        if (allAppsDisplayed) DatabaseManager.getManager(this).saveLayouts(pages, mDock);
     }
 
     @Override
@@ -588,7 +598,7 @@ public class LauncherActivity extends AppCompatActivity
 
         // Unsubscribe to events
         if (events != null) {
-            events.unsubscribe();
+            events.unsubscribe(eventsObserver);
         }
 
         // Dismiss Dialog if currently visible to prevent view leakage.
@@ -619,7 +629,7 @@ public class LauncherActivity extends AppCompatActivity
 
     public void onAppAddEvent(AppAddEvent appAddEvent) {
         updateOrAddApp(appAddEvent.getPackageName(), appAddEvent.getUserHandle());
-        // DatabaseManager.getManager(this).saveLayouts(pages, mDock);
+        DatabaseManager.getManager(this).saveLayouts(pages, mDock);
         if (moveTo != -1) {
             mHorizontalPager.setCurrentPage(moveTo);
             moveTo = -1;
@@ -944,6 +954,9 @@ public class LauncherActivity extends AppCompatActivity
         handleWobbling(false);
         ApplicationItem updatedAppItem = AppUtils.createAppItem(this, packageName, userHandle);
         if (updatedAppItem == null) {
+            // Being updated or not ready after a restart: leave it where it is.
+            if (getPackageManager().getLaunchIntentForPackage(packageName) != null
+                    && !foundation.e.blisslauncher.core.HiddenApps.has(this, packageName)) return;
             removePackageFromLauncher(packageName, userHandle);
             return;
         }
@@ -1065,7 +1078,7 @@ public class LauncherActivity extends AppCompatActivity
 
     private void subscribeToEvents() {
         events = EventRelay.getInstance();
-        events.subscribe(new EventsObserverImpl(this));
+        events.subscribe(eventsObserver = new EventsObserverImpl(this));
     }
 
     private void createOrUpdateBadgeCount() {
@@ -1329,7 +1342,8 @@ public class LauncherActivity extends AppCompatActivity
             LauncherItem launcherItem = launcherItems.get(i);
             BlissFrameLayout appView = prepareLauncherItem(launcherItem);
             if (launcherItem.container == Constants.CONTAINER_HOTSEAT) {
-                addAppToDock(appView, launcherItem.cell);
+                // A hidden or missing neighbour leaves a gap in the saved numbers.
+                addAppToDock(appView, Math.min(launcherItem.cell, mDock.getChildCount()));
                 if (launcherItem.cell == -1) {
                     launcherItem.cell = hotseatCell;
                     hotseatCell++;
@@ -3269,10 +3283,13 @@ public class LauncherActivity extends AppCompatActivity
                 activeRoundedWidgetView.setLayoutParams(layoutParams);
 
                 Bundle newOps = new Bundle();
-                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, mDeviceProfile.getMaxWidgetWidth());
-                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, mDeviceProfile.getMaxWidgetWidth());
-                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, newHeight);
-                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, newHeight);
+                float density = getResources().getDisplayMetrics().density; // options are in dp
+                int widthDp = (int) (mDeviceProfile.getMaxWidgetWidth() / density);
+                int heightDp = (int) (newHeight / density);
+                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, widthDp);
+                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, widthDp);
+                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, heightDp);
+                newOps.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, heightDp);
                 activeRoundedWidgetView.updateAppWidgetOptions(newOps);
                 activeRoundedWidgetView.requestLayout();
             }

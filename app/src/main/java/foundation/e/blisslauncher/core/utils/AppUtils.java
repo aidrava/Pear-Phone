@@ -73,7 +73,7 @@ public class AppUtils {
                         : (iconsHandler.isCalendar(componentName)
                                 ? ApplicationItem.TYPE_CALENDAR
                                 : ApplicationItem.TYPE_DEFAULT);
-                applicationItem.title = titleOf(activityInfo);
+                applicationItem.title = titleOf(context, activityInfo);
                 applicationItem.container = Constants.CONTAINER_DESKTOP;
                 if (appInfo.packageName.equalsIgnoreCase("com.generalmagic.magicearth")) {
                     applicationItem.title = context.getString(R.string.app_name_maps);
@@ -123,7 +123,7 @@ public class AppUtils {
                     : (iconsHandler.isCalendar(componentName)
                             ? ApplicationItem.TYPE_CALENDAR
                             : ApplicationItem.TYPE_DEFAULT);
-            applicationItem.title = titleOf(launcherActivityInfo);
+            applicationItem.title = titleOf(context, launcherActivityInfo);
             applicationItem.container = Constants.CONTAINER_DESKTOP;
             if (appInfo.packageName.equalsIgnoreCase("com.generalmagic.magicearth")) {
                 applicationItem.title = context.getString(R.string.app_name_maps);
@@ -136,7 +136,10 @@ public class AppUtils {
     }
 
     // Names shown on the home screen instead of the app's own
-    private static String titleOf(LauncherActivityInfo info) {
+    private static String titleOf(Context context, LauncherActivityInfo info) {
+        String own = foundation.e.blisslauncher.core.Style.name(context, info.getComponentName().getClassName());
+        if (own == null) own = foundation.e.blisslauncher.core.Style.name(context, info.getComponentName().getPackageName());
+        if (own != null) return own;
         switch (info.getComponentName().getPackageName()) {
             case "com.android.settings": return "Samsung Settings";
             case "com.music.bitchord": return "Music";

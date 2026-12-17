@@ -90,6 +90,7 @@ public class AdaptiveIconDrawableCompat extends Drawable implements Drawable.Cal
 
     /** Clip path defined in R.string.config_icon_mask. */
     private static Path sMask;
+    private static String sShape;
 
     /** Scaled mask based on the view bounds. */
     private final Path mMask;
@@ -138,7 +139,9 @@ public class AdaptiveIconDrawableCompat extends Drawable implements Drawable.Cal
 
         mLayerState = createConstantState(state, res);
 
-        if (sMask == null) {
+        String shape = getMaskPath();
+        if (sMask == null || !shape.equals(sShape)) { // changes in Settings → App Icons
+            sShape = shape;
             sMask = PathParser.createPathFromPathData(getMaskPath());
         }
         mMask = PathParser.createPathFromPathData(getMaskPath());

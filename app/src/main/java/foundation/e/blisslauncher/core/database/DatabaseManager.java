@@ -46,12 +46,14 @@ public class DatabaseManager {
     }
 
     public void saveLayouts(List<GridLayout> pages, GridLayout dock) {
-        List<GridLayout> tempPages = pages;
-        GridLayout tempDock = dock;
-        mAppExecutors.diskIO().execute(() -> saveLauncherItems(tempPages, tempDock));
+        if (pages == null || dock == null) return;
+        // Positions are read here, on the UI thread; the views may be rebuilt before the disk thread runs.
+        List<LauncherItem> items = collect(pages, dock);
+        if (items.isEmpty()) return;
+        mAppExecutors.diskIO().execute(() -> LauncherDB.getDatabase(mContext).launcherDao().insertAll(items));
     }
 
-    private void saveLauncherItems(final List<GridLayout> pages, final GridLayout dock) {
+    private static List<LauncherItem> collect(final List<GridLayout> pages, final GridLayout dock) {
         List<LauncherItem> items = new ArrayList<>();
         for (int i = 0; i < dock.getChildCount(); i++) {
             LauncherItem launcherItem = ((BlissFrameLayout) dock.getChildAt(i)).getLauncherItem();
@@ -102,7 +104,7 @@ public class DatabaseManager {
                 }
             }
         }
-        LauncherDB.getDatabase(mContext).launcherDao().insertAll(items);
+        return items;
     }
 
     public void removeShortcut(String name) {

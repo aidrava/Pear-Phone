@@ -50,7 +50,7 @@ public class Preferences {
 
     private static final String CURRENT_MIGRATION_VERSION = "current_migration_version";
 
-    private static final String ADDED_WEATHER_WIDGET = "added_weather_widget";
+    private static final String ADDED_WEATHER_WIDGET = "added_pear_weather_widget";
     private static final String ADDED_ECLOUD_WIDGET = "added_ecloud_widget";
     private static final String ADDED_PRIVACY_WIDGET = "added_privacy_widget";
 
