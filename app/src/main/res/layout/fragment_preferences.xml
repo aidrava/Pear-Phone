@@ -1,0 +1,2159 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:my="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/panelRecent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp">
+
+
+        <TextView
+            android:id="@+id/recentName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:lines="1"
+            android:maxLines="1"
+            android:text="@string/preferences"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/onCloseApp"
+            android:contentDescription="@string/exit_application"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginLeft="10dip"
+            android:layout_marginRight="@dimen/dv"
+            android:layout_weight="0"
+            android:padding="7dp"
+            android:src="@drawable/glyphicons_599_menu_close"
+            android:visibility="visible" />
+
+
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="3dip">
+
+
+            <TextView
+                android:id="@+id/closeMenu"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dip"
+                android:layout_weight="0"
+                android:text="@string/close_menu"
+                android:visibility="gone" />
+
+
+            <TextView
+                android:id="@+id/adsSettigns"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dip"
+                android:layout_weight="0"
+                android:text="@string/ad_privacy_settings"
+                android:visibility="gone" />
+
+
+            <LinearLayout
+                android:id="@+id/section9"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_search_second"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+
+                <TextView
+                    style="@style/textSectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/profile" />
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="4dip">
+
+                <!-- The word that named this row is carried by the head of the popup the
+                     button opens; the blank mark is left to balance the cogwheel opposite. -->
+                <ImageView
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:padding="8dip"
+                    android:visibility="invisible" />
+
+                <View
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/profileLetter"
+                    style="@style/textCircle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/onProfile"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BETA"
+                    android:textSize="16sp" />
+
+                <View
+
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/onProfileEdit"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:contentDescription="@string/settings"
+                    android:padding="4dip"
+                    android:src="@drawable/glyphicons_137_cogwheel"
+                    app:tint="@color/tint_gray" />
+
+
+            </LinearLayout>
+
+            <!-- Points the apps being replaced to Librera Reader and LibreraX, see
+                 PrefFragment2.showUpdateNotice. -->
+            <TextView
+                android:id="@+id/updateToNewApp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingLeft="12dip"
+                android:paddingRight="12dip"
+                android:paddingBottom="6dip"
+                android:text="@string/update_to_new_app"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- Restoring the defaults is done from the profiles dialog the cogwheel opens,
+                 beside the profiles it applies to. -->
+
+
+            <LinearLayout
+                android:id="@+id/section1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_search_second">
+
+                <TextView
+                    style="@style/textSectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/library_folders" />
+
+
+            </LinearLayout>
+
+            <!-- The folders the library is built from. The panel fills this with one chip a
+                 folder, rather than running them together in a block of text. -->
+            <LinearLayout
+                android:id="@+id/searchPaths"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:orientation="vertical" />
+
+            <!-- The two ways a folder gets into the library - the same buttons the library
+                 folders dialog has - and under them the library rebuilt from the folders listed. -->
+            <include
+                layout="@layout/library_folders_add"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginRight="8dp" />
+
+            <!-- Drawn as Library Settings is: the mark beside it is folded into the ringed button. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="10dp"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_weight="0"
+                    android:padding="4dip"
+                    android:src="@drawable/glyphicons_761_sync"
+                    app:tint="@color/tint_gray" />
+
+                <TextView
+                    android:id="@+id/onUpdateLibrary"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/update_library" />
+
+                <!-- Shown while sync is on. -->
+                <TextView
+                    android:id="@+id/onSyncLibrary"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:text="@string/sync"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/supportPDF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="0dip"
+                    android:minWidth="110dp"
+                    android:padding="-5dip"
+                    android:text="PDF"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportDJVU"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="90dp"
+                    android:text="DJVU"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportFB2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="110dp"
+                    android:text="FB2"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/supportMOBI"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="110dp"
+                    android:text="MOBI/AZW/LIT"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportEPUB"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="90dp"
+                    android:text="EPUB"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportXPS"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="110dp"
+                    android:text="XPS"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/supportDOCX"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="110dp"
+                    android:text="DOC/DOCX"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportRTF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="90dp"
+                    android:text="RTF"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportODT"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="110dp"
+                    android:text="ODT"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/supportCBZ"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="110dp"
+                    android:text="CBZ/CBR"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportZIP"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="90dip"
+                    android:text="ZIP"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/supportTXT"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="110dp"
+                    android:text="HTML/TXT/CHM"
+                    android:textSize="11sp" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dip"
+                    android:text="@string/search_not_supported_formats"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+
+                    <CheckBox
+                        android:id="@+id/supportArch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="110dp"
+                        android:text="@string/archives"
+                        android:textSize="11sp" />
+
+                    <CheckBox
+                        android:id="@+id/supportOther"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="110dp"
+                        android:text="@string/other"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- Centred under the formats: the mark beside the button is folded into it, so
+                     the button is all the row holds. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="@dimen/wh_button"
+                        android:layout_height="@dimen/wh_button"
+                        android:layout_weight="0"
+                        android:padding="4dip"
+                        android:src="@drawable/glyphicons_140_adjust"
+                        android:visibility="visible"
+                        app:tint="@color/tint_gray" />
+
+                    <TextView
+                        android:id="@+id/moreLybraryettings"
+                        style="@style/textLinkDropdown"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/library_settings" />
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/section2"
+                style="@style/textSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dip"
+                android:background="@drawable/bg_search_second"
+                android:text="@string/general_settings" />
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="5dip">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tabs_position"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tapPositionTop"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:text="@string/top" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="5dip">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/screen"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/fullscreen"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:text="@string/no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/orientation"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/screenOrientation"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:minWidth="100dip"
+                    android:text="@string/automatic" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="5dip">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/language"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/appLang"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:minWidth="100dip"
+                    android:text="Russian" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="5dip">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/font_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/appFontScale"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:minWidth="100dip"
+                    android:text="Normal" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="5dip">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/theme"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/themeColor"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:text="@string/light" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="5dip">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cover_radius"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/coverRadius"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:minWidth="100dip"
+                    android:text="0" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="5dip"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/engine"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/appEngine"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:text="Librera_111" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/theme_color"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/colorsLine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/color1"
+                        layout="@layout/item_color"
+                        android:layout_width="25dip"
+                        android:layout_height="25dip"
+                        android:layout_margin="1dip" />
+
+                    <include
+                        android:id="@+id/color2"
+                        layout="@layout/item_color"
+                        android:layout_width="25dip"
+                        android:layout_height="25dip"
+                        android:layout_margin="1dip" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:layout_marginTop="4dip"
+                android:layout_marginBottom="4dip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/accent"
+                    android:textStyle="bold" />
+
+                <CheckBox
+                    android:id="@+id/isAccentTextColor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="" />
+
+                <LinearLayout
+                    android:id="@+id/colorsLine_a"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/color1_a"
+                        layout="@layout/item_color"
+                        android:layout_width="25dip"
+                        android:layout_height="25dip"
+                        android:layout_margin="1dip" />
+
+                    <include
+                        android:id="@+id/color2_a"
+                        layout="@layout/item_color"
+                        android:layout_width="25dip"
+                        android:layout_height="25dip"
+                        android:layout_margin="1dip" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/linksColor"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/link_color"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/onColorChoser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    style="@style/wpButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@android:drawable/ic_menu_gallery" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dip"
+                        android:text="Color Preferences"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dip"
+                        android:text="Book Text and Background colors" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pdfEngineRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pdf_engine"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/pdfEngine"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:minWidth="100dip"
+                    android:text="MuPDF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/epubEngineRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/epub_engine"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/epubEngine"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="@dimen/pref_value_width"
+                    android:layout_height="wrap_content"
+                    android:minWidth="100dip"
+                    android:text="MuPDF" />
+            </LinearLayout>
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="1dip"
+                android:layout_marginBottom="1dip"
+                android:background="@color/lt_grey_alpha" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:tag="Brightness section"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dip"
+                        android:text="@string/brightness"
+                        android:textStyle="bold" />
+
+                    <CheckBox
+                        android:id="@+id/autoSettings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="4dip"
+                        android:layout_weight="0"
+                        android:singleLine="true"
+                        android:text="@string/system_brightness"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <com.foobnix.pdf.info.view.CustomSeek
+                    android:id="@+id/customBrightness"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <CheckBox
+                        android:id="@+id/isEnableBlueFilter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:layout_weight="0"
+                        android:text="" />
+
+                    <TextView
+                        android:id="@+id/onBlueFilter"
+                        style="@style/textLink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="4dip"
+                        android:text="@string/bluelight_filter" />
+                </LinearLayout>
+
+                <View
+                    android:tag="with_tint1"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="3dip"
+                    android:layout_marginBottom="1dip"
+                    android:background="@color/lt_grey_alpha" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/onKeyCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dip"
+                android:clickable="true"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:padding="5dip"
+                    android:src="@drawable/glyphicons_5_settings"
+                    app:tint="@color/tint_gray" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="5dip"
+                            android:text="@string/keys"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/textNextKeys"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="5dip"
+                                android:singleLine="true"
+                                android:text="Next Keys: 92,94,105,106" />
+
+                            <TextView
+                                android:id="@+id/textPrevKeys"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="5dip"
+                                android:singleLine="true"
+                                android:text="Prev Keys: 93,96,104,107" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/onReverse"
+                    android:layout_width="100dip"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:text="@string/reverse_keys"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/moreModeSettings"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/settings"
+                android:padding="4dip"
+                android:src="@drawable/glyphicons_137_cogwheel"
+                android:visibility="gone"
+                app:tint="@color/tint_gray" />
+
+            <com.foobnix.pdf.info.view.confline.ConfLineView
+                android:id="@+id/configSingeClick"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                my:text="@string/single_tap" />
+
+            <com.foobnix.pdf.info.view.confline.ConfLineView
+                android:id="@+id/configLongClick"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                my:text="@string/long_tap" />
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="3dip"
+                android:layout_marginBottom="1dip"
+                android:background="@color/lt_grey_alpha" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/isAppPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@string/request_a_password_when_the_application_starts" />
+
+                <TextView
+                    android:id="@+id/appPassword"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:minWidth="100dip"
+                    android:singleLine="false"
+                    android:text="@string/password" />
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/isOpenLastBook"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/opening_the_last_book_when_the_application_starts" />
+
+            <CheckBox
+                android:id="@+id/isAlwaysOpenOnPage1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/open_books_on_page_1" />
+
+            <CheckBox
+                android:id="@+id/isRestoreSearchQuery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/restore_search_query_when_the_application_starts" />
+
+            <CheckBox
+                android:id="@+id/lockBooksByDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/lock_books_by_default" />
+
+            <CheckBox
+                android:id="@+id/isShowCloseAppDialog"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/show_application_close_dialog_every_time" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <CheckBox
+                    android:id="@+id/isRememberDictionary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/open_in_the_dictionary" />
+
+                <TextView
+                    android:id="@+id/selectedDictionaly"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dip"
+                    android:padding="5dip"
+                    android:singleLine="true"
+                    android:text="GoogleTranslate" />
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/isLoopAutoplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="@string/cyclic_scrolling_return_to_1_page_"
+                android:visibility="gone" />
+
+            <CheckBox
+                android:id="@+id/isDisplayAllFilesInFolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:text="@string/display_all_file_types_in_folders"
+                android:visibility="gone" />
+
+            <CheckBox
+                android:id="@+id/isShowWhatIsNewDialog"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:text="@string/show_the_dialog_what_is_new_for_updates"
+                android:visibility="gone" />
+
+            <CheckBox
+                android:id="@+id/isEnableAccessibility"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_weight="0"
+                android:maxLines="1"
+                android:text="@string/accessibility_mode" />
+
+            <CheckBox
+                android:id="@+id/isMenuIntegration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_weight="0"
+                android:maxLines="1"
+                android:text="@string/integration_in_the_context_menu" />
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dip"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dip"
+                    android:text="@string/customize_font_background_colors"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/onDayColor"
+                        android:layout_width="90dip"
+                        android:layout_height="24dip"
+                        android:layout_marginLeft="5dip"
+                        android:background="#FFFFFF"
+                        android:gravity="center"
+                        android:paddingLeft="5dip"
+                        android:paddingRight="5dip"
+                        android:text="@string/day"
+                        android:textColor="#000000"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/onNigthColor"
+                        android:layout_width="90dip"
+                        android:layout_height="24dip"
+                        android:layout_marginLeft="5dip"
+                        android:background="#000000"
+                        android:gravity="center"
+                        android:paddingLeft="5dip"
+                        android:paddingRight="5dip"
+                        android:text="@string/nigth"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/onDefaultColor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="0dip"
+                        android:layout_marginLeft="10dip"
+                        android:layout_weight="0"
+                        android:ellipsize="end"
+                        android:padding="5dip"
+                        android:singleLine="true"
+                        android:text="@string/restore_defaults_short"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="5dip"
+                    android:src="@drawable/glyphicons_144_database_search"
+                    app:tint="@color/tint_gray" />
+
+                <TextView
+                    android:id="@+id/docSearch"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/search_for_text_in_multiple_documents" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="5dip"
+                    android:src="@drawable/glyphicons_filetypes_1_file_text"
+                    app:tint="@color/tint_gray" />
+
+                <TextView
+                    android:id="@+id/docConverter"
+
+                    style="@style/textLinkDropdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/document_converter_online_" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="5dip"
+                    android:src="@drawable/glyphicons_371_plus"
+                    app:tint="@color/tint_gray" />
+
+                <TextView
+                    android:id="@+id/newFile"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_file_txt" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/cleanRecent"
+                    style="?android:attr/buttonStyleSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="@string/clear_all_recent" />
+
+                <Button
+                    android:id="@+id/cleanBookmarks"
+                    style="?android:attr/buttonStyleSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="@string/clear_all_bookmars" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/section4"
+                style="@style/textSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dip"
+                android:background="@drawable/bg_search_second"
+                android:text="@string/book_covers" />
+
+            <TextView
+                android:id="@+id/onContrast"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/contrast_and_brightness"
+                android:visibility="gone" />
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="1dip"
+                android:layout_marginBottom="1dip"
+                android:background="@color/lt_grey_alpha"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:text="@string/cover_image_size"
+                android:textStyle="bold" />
+
+            <com.foobnix.pdf.info.view.CustomSeek
+                android:id="@+id/coverSmallSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                my:text="@string/list" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.foobnix.pdf.info.view.CustomSeek
+                    android:id="@+id/coverBigSize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    my:text="@string/grid" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="4dip"
+                    android:singleLine="true"
+                    android:text="@string/column_count" />
+
+                <TextView
+                    android:id="@+id/columsCount"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dip"
+                    android:minWidth="60dip"
+                    android:text="2"
+                    android:textAllCaps="true" />
+
+                <TextView
+                    android:id="@+id/columsDefaul"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/restore_defaults_short" />
+            </LinearLayout>
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="1dip"
+                android:layout_marginBottom="1dip"
+                android:background="@color/lt_grey_alpha" />
+
+            <CheckBox
+                android:id="@+id/isShowImages"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/show_book_covers" />
+
+            <CheckBox
+                android:id="@+id/isBookCoverEffect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/enable_effect_of_the_book_cover" />
+
+            <CheckBox
+                android:id="@+id/isCropBookCovers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/crop_images_in_the_book_cover" />
+
+            <CheckBox
+                android:id="@+id/isBorderAndShadow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/borders_and_shadow_around_the_book_cover" />
+
+            <TextView
+                android:id="@+id/section7"
+                style="@style/textSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_search_second"
+                android:text="@string/tabs_position" />
+
+            <CheckBox
+                android:id="@+id/isshowPrefAsMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/show_preferences_tab_in_the_left_menu" />
+
+            <com.jmedeisis.draglinearlayout.DragLinearLayout
+                android:id="@+id/dragLinearLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <include layout="@layout/item_tab_line" />
+
+                <include layout="@layout/item_tab_line" />
+            </com.jmedeisis.draglinearlayout.DragLinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tabsDefaul"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/restore_defaults_short" />
+
+                <TextView
+                    android:id="@+id/tabsApply"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="100dip"
+                    android:text="@string/apply" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/section5"
+                style="@style/textSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dip"
+                android:background="@drawable/bg_search_second"
+                android:text="@string/widget" />
+
+            <!-- Prefs. > Preferences > Widget -->
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                    android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="@string/show" />
+
+                    <TextView
+                        android:id="@+id/widgetForRecent"
+                        style="@style/textLinkDropdown"
+                        android:layout_width="@dimen/pref_value_width"
+                        android:layout_height="wrap_content"
+                        android:minWidth="100dip"
+                        android:text="@string/recent" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                    android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="@string/layout" />
+
+                    <TextView
+                        android:id="@+id/widgetLayout"
+                        style="@style/textLinkDropdown"
+                        android:layout_width="@dimen/pref_value_width"
+                        android:layout_height="wrap_content"
+                        android:minWidth="100dip"
+                        android:text="@string/grid" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/textView1"
+                        android:layout_width="0dp"
+                    android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="@string/number_of_books" />
+
+                    <TextView
+                        android:id="@+id/widgetItemsCount"
+                        style="@style/textLinkDropdown"
+                        android:layout_width="@dimen/pref_value_width"
+                        android:layout_height="wrap_content"
+                        android:text="2"
+                        android:textAllCaps="true" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- end of  "Prefs. > Preferences > Widget" -->
+
+
+            <TextView
+                android:id="@+id/section3"
+                style="@style/textSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dip"
+                android:background="@drawable/bg_search_second"
+                android:text="@string/import_or_export_application_settings_to_json_file" />
+
+            <TextView
+                android:padding="4dip"
+                android:text="@string/msg_migration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/importButton"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:minWidth="100dip"
+                    android:text="@string/import_" />
+
+                <TextView
+                    android:id="@+id/exportButton"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dip"
+                    android:layout_weight="0"
+                    android:minWidth="100dip"
+                    android:text="@string/export_" />
+
+            </LinearLayout>
+
+            <!-- Hands this profile to LibreraX, see LibreraX.exportTo. asButton draws the mark
+                 inside the button. -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dip"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/exportToLibreraXIcon"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:contentDescription="@string/librerax"
+                    android:src="@drawable/icon_librerax"
+                    android:tag="@string/no_tint" />
+
+                <TextView
+                    android:id="@+id/exportToLibreraX"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/export_to_librerax" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <CheckBox
+                    android:id="@+id/isAutomaticExport"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/automatic_export_backup" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:width="135dip"
+                    android:text="@string/profile_root" />
+
+                <TextView
+                    android:id="@+id/rootFolder"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="start"
+                    android:text="[]" />
+            </LinearLayout>
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="1dip"
+                android:layout_marginBottom="1dip"
+                android:background="@color/lt_grey_alpha" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:width="135dip"
+                    android:text="@string/folder_with_fonts" />
+
+                <TextView
+                    android:id="@+id/fontFolder"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="start"
+                    android:text="[]" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:width="135dip"
+                    android:text="@string/folder_for_downloaded_books" />
+
+                <TextView
+                    android:id="@+id/downloadFolder"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="start"
+                    android:text="[]" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:width="135dip"
+                    android:text="@string/cloud_sync_folder" />
+
+                <TextView
+                    android:id="@+id/syncPath"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="start"
+                    android:text="[]" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:width="135dip"
+                    android:text="@string/backup_folder" />
+
+                <TextView
+                    android:id="@+id/backupFolder"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="start"
+                    android:text="[]" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:width="135dip"
+                    android:text="@string/audio_books_folder" />
+
+                <TextView
+                    android:id="@+id/ttsFolder"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="start"
+                    android:text="[]" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sectionSync"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+
+                <LinearLayout
+                    android:id="@+id/section8"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_search_second"
+                    android:gravity="center_vertical">
+
+
+                    <ImageView
+                        android:layout_width="@dimen/wh_button_small"
+                        android:layout_height="@dimen/wh_button_small"
+                        android:layout_weight="0"
+                        android:padding="2dip"
+                        android:src="@drawable/gdrive"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/syncHeader"
+                        style="@style/textSectionTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/sync_google_drive" />
+
+
+
+
+                    <TextView
+                        android:id="@+id/signIn"
+                        style="@style/textLinkWhite"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0"
+                        android:singleLine="true"
+                        android:text="@string/sign_in" />
+
+
+                </LinearLayout>
+
+                <TextView
+                    android:padding="4dip"
+                    android:text="@string/msg_sync"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+
+                <TextView
+                    android:id="@+id/syncInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="4dip"
+                    android:text="ivan@gmail.com" />
+
+                <!-- The last sync, and a small wheel beside it while one is running - the only
+                     place in the app a sync is drawn. Tapping the line opens the sync log. -->
+                <LinearLayout
+                    android:id="@+id/syncStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/syncInfo2"
+                        style="@style/textLink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ivan@gmail.com" />
+
+                    <ProgressBar
+                        android:id="@+id/syncProgress"
+                        style="?android:attr/progressBarStyleSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="6dip"
+                        android:layout_marginRight="6dip"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Starts a sync by hand; signed out, it signs in. -->
+                <TextView
+                    android:id="@+id/syncNow"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dip"
+                    android:text="@string/sync"
+                    android:visibility="gone" />
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical">
+
+
+                    <CheckBox
+                        android:id="@+id/isEnableSync"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/enable" />
+
+
+                    <ImageView
+                        android:id="@+id/isEnableSyncSettings"
+                        android:layout_width="@dimen/wh_button"
+                        android:layout_height="@dimen/wh_button"
+                        android:layout_weight="0"
+                        android:padding="4dip"
+                        android:src="@drawable/glyphicons_137_cogwheel"
+                        app:tint="@color/tint_gray" />
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/isSyncPullToRefresh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pull_to_start_sync" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/section6"
+                style="@style/textSectionTitle"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:singleLine="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dip"
+                android:background="@drawable/bg_search_second"
+                android:text="Product: Lirbi Free" />
+
+            <!-- Under the section title the app asks for its own rating first, then offers
+                 Librera PRO, then LibreraX. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left|center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dip"
+                android:paddingBottom="4dip"
+                android:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/rateItIcon"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_margin="4dip"
+                    android:src="@drawable/glyphicons_13_heart"
+                    android:tag="@string/no_tint" />
+
+                <TextView
+                    android:id="@+id/onRateIt"
+                    style="@style/textLink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="2dip"
+                    android:singleLine="false"
+                    android:text="@string/rate_pdf_reader1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left|center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dip"
+                android:paddingBottom="4dip"
+                android:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/imageView1"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_margin="4dip"
+                    android:src="@drawable/icon_pro_square"
+                    android:tag="@string/no_tint" />
+
+                <TextView
+                    android:id="@+id/downloadPRO"
+                    style="@style/textLink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="2dp"
+                    android:singleLine="false"
+                    android:text="@string/librera_pro" />
+            </LinearLayout>
+
+            <!-- LibreraX, the reader this one is growing into, on both of its stores. The badges
+                 are the stores' own artwork and are tagged no_tint so the theme colour pass
+                 leaves them alone. -->
+            <!-- Bare here: paintLibreraXBlock gives it the ring, the colour and the insets
+                 TintUtil.asLinkButton gives every link button, so the three boxes in this
+                 section square off with each other. -->
+            <LinearLayout
+                android:id="@+id/libreraXBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/libreraXIcon"
+                        android:layout_width="@dimen/wh_button"
+                        android:layout_height="@dimen/wh_button"
+                        android:layout_marginRight="6dip"
+                        android:contentDescription="@string/librerax"
+                        android:src="@drawable/icon_librerax"
+                        android:tag="@string/no_tint" />
+
+                    <TextView
+                        android:id="@+id/libreraXAbout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="2dp"
+                        android:text="@string/librerax_tagline" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/libreraXAppStore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dip"
+                        android:layout_margin="6dip"
+                        android:adjustViewBounds="true"
+                        android:background="@drawable/bg_clickable"
+                        android:contentDescription="@string/app_store"
+                        android:src="@drawable/badge_app_store"
+                        android:tag="@string/no_tint" />
+
+                    <!-- Google's badge carries its own clear space inside the picture, so it is
+                         drawn taller to put the two badges on the same line. -->
+                    <ImageView
+                        android:id="@+id/libreraXGooglePlay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dip"
+                        android:adjustViewBounds="true"
+                        android:background="@drawable/bg_clickable"
+                        android:contentDescription="@string/google_play"
+                        android:src="@drawable/badge_google_play"
+                        android:tag="@string/no_tint" />
+                </LinearLayout>
+
+                <!-- The F-Droid builds are not on Google Play, so they are also given the
+                     place the APK can be fetched from by hand. Shown by PrefFragment2. -->
+                <TextView
+                    android:id="@+id/libreraXGithub"
+                    style="@style/textLink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:singleLine="false"
+                    android:text="@string/librerax_github"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/pVersion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dip"
+                android:text="Version: 1.2.3"
+                android:visibility="gone" />
+
+
+            <TextView
+                android:id="@+id/whatIsNew"
+                style="@style/textLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dip"
+                android:padding="0dp"
+                android:singleLine="true"
+                android:text="@string/what_is_new_in" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/licence_gnu_gpl_v3_0" />
+
+                <TextView
+                    android:id="@+id/libraryLicenses"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dip"
+                    android:text="@string/licenses_for_libraries" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dip"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/autor_ivan_ivanenko" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dip"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="100dip"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dip"
+                    android:text="@string/support" />
+
+                <TextView
+                    android:id="@+id/onMailSupport"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/my_email" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="100dip"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dip"
+                    android:text="@string/web" />
+
+                <TextView
+                    android:id="@+id/openWeb"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="https://librera.app/librera-reader/" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="100dip"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dip"
+                    android:text="@string/changelog" />
+
+                <TextView
+                    android:id="@+id/openChangelog"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="https://librera.app/librera-reader/changelog/" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="100dip"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dip"
+                    android:text="@string/beta_version" />
+
+                <TextView
+                    android:id="@+id/openBeta"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="http://beta.librera.mobi" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="100dip"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dip"
+                    android:text="FAQ" />
+
+                <TextView
+                    android:id="@+id/openWiki"
+                    style="@style/textLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="http://librera.mobi/faq" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/onTelegram"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/telegram_channel"
+                android:visibility="gone" />
+
+
+        </LinearLayout>
+
+    </ScrollView>
+</LinearLayout>

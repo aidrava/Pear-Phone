@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/pathContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/wh_button"
+        android:orientation="horizontal"
+        android:paddingLeft="14dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp"
+        android:visibility="visible" >
+
+        <ImageView
+            android:id="@+id/onBack"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_back_to_parent"
+            android:src="@drawable/glyphicons_223_chevron_left" />
+
+        <TextView
+            android:id="@+id/titleView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/panel_title_padding"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="left"
+            android:maxLines="1"
+            android:text="@string/catalogs"
+            android:textColor="@color/white"
+            android:textStyle="bold" android:textAllCaps="true" />
+
+        <ImageView
+            android:id="@+id/starIcon"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:background="@drawable/bg_round_press"
+            android:padding="7dip"
+            android:src="@drawable/glyphicons_9_heart_empty"
+            android:tint="@color/tint_gray" />
+
+        <com.foobnix.pdf.info.view.MyProgressBar
+                    android:saveEnabled="false"
+            
+            android:id="@+id/MyProgressBarOPDS"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0" />
+
+        <ImageView
+            android:id="@+id/onProxy"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/glyphicons_137_cogwheel" />
+
+        <ImageView
+            android:id="@+id/onHome"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_back_to_all_catalogs"
+            android:src="@drawable/glyphicons_21_home" />
+
+        <ImageView
+            android:id="@+id/onPlus"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:padding="6dip"
+            android:contentDescription="@string/cd_add_new_opds_catalog"
+            android:src="@drawable/glyphicons_371_plus" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1" >
+
+        <com.foobnix.ui2.fast.FastScrollRecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="4dip" >
+        </com.foobnix.ui2.fast.FastScrollRecyclerView>
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- Turned on its side the reading controls' row and the buttons under it stand side by
+         side, as do the seek line and the row under it: see LandscapeSplit. -->
+    <LinearLayout
+        android:id="@+id/footerColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:orientation="vertical">
+
+        <!-- The reading controls move up here, a line of their own, while an MP3 is loaded:
+             its name and seek line are too wide for the slot in the row below. -->
+        <FrameLayout
+            android:id="@+id/ttsControlsSlotTop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- The row is held off the head of the panel by as much as the strip below it holds
+             the covers off, so the button has the same air above it as beneath. The name and
+             the close button are given the same weight either side of the slot the reading
+             controls stand in, so those controls keep the middle of the panel however long
+             the name beside them runs. -->
+        <LinearLayout
+            android:id="@+id/playListParent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="5dip">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="left|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/playListName"
+                    style="@style/textLinkWhite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:maxWidth="140dp"
+                    android:text=""
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/playListNameEdit"
+                    style="@style/textLinkWhite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:tag="textLink"
+                    android:text="@string/edit"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- While the strip of covers is out, the lists it can show stand here as tabs in
+                 place of the button above, each with how many books it holds; filled in by
+                 DialogsPlaylist. -->
+            <!-- Puts the strip away again: the mark of the button the strip came from, ringed as
+                 it is, ahead of the tabs and out of their scroll -->
+            <ImageView
+                android:id="@+id/playListToggle"
+                android:layout_width="48dip"
+                android:layout_height="32dip"
+                android:layout_marginLeft="8dip"
+                android:layout_marginRight="4dip"
+                android:contentDescription="@string/recent"
+                android:paddingLeft="12dip"
+                android:paddingTop="6dip"
+                android:paddingRight="12dip"
+                android:paddingBottom="6dip"
+                android:scaleType="fitCenter"
+                android:src="@drawable/my_glyphicons_114_paragraph_justify"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:id="@+id/playListTabsScroll"
+                android:layout_width="0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/playListTabs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="4dip" />
+            </HorizontalScrollView>
+
+            <!-- The controls that play the book are put in here by the reading screen; the
+                 slot fills the row between its neighbours, so they stand in the middle of that gap. -->
+            <FrameLayout
+                android:id="@+id/ttsControlsSlot"
+                android:layout_width="0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="right|center_vertical"
+                android:orientation="horizontal">
+
+                <!-- A bare cross, as the drawing panel's close is, with no ring round it -->
+                <ImageView
+                    android:id="@+id/closePlaylist"
+                    android:layout_width="@dimen/wh_button_small"
+                    android:layout_height="@dimen/wh_button_small"
+                    android:layout_margin="4dip"
+                    android:layout_weight="0"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/close"
+                    android:padding="6dip"
+                    android:src="@drawable/glyphicons_599_menu_close"
+                    android:tint="@color/tint_white" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/playlistRecycleView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:tag="no_tint"
+            android:padding="5dip"
+            android:visibility="gone"></androidx.recyclerview.widget.RecyclerView>
+
+        <!-- The same room above it as the top bar keeps under its own row of buttons (6dip).
+             As wide as its buttons, so the scroll-by button can give way, and only it: where the
+             row is wider than the screen it shrinks, rather than a button at the end being pushed
+             off. Where the row fits nothing grows. The back button is in the seek line below: at
+             the end of this row there was no room for it on a phone. -->
+        <LinearLayout
+            android:id="@+id/footerButtons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:clickable="true"
+            android:gravity="center"
+            android:paddingLeft="2dip"
+            android:paddingTop="6dip"
+            android:paddingRight="2dip"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/onShowSearch"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/search"
+                android:src="@drawable/glyphicons_28_search"
+                android:textColor="#ffffff" />
+
+            <ImageView
+                android:id="@+id/onRecent"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/recent"
+                android:src="@drawable/glyphicons_589_book_open"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/editTop2"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/annotations_draw"
+                android:src="@drawable/glyphicons_151_square_edit" />
+
+            <ImageView
+                android:id="@+id/thumbnail"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/go_to_page_dialog"
+                android:src="@drawable/glyphicons_37_file" />
+
+            <ImageView
+                android:id="@+id/onBookmarks"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/bookmarks"
+                android:src="@drawable/glyphicons_73_bookmark" />
+
+            <ImageView
+                android:id="@+id/onDocDontext"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/content_of_book"
+                android:src="@drawable/glyphicons_115_list" />
+
+            <!-- Ringed as the playlist toggle is: a pill, not a circle, the pages in it -->
+            <ImageView
+                android:id="@+id/onModeChange"
+                android:layout_width="48dip"
+                android:layout_height="32dip"
+                android:layout_marginLeft="4dip"
+                android:layout_marginRight="4dip"
+                android:background="@drawable/bg_border_white"
+                android:paddingLeft="8dip"
+                android:paddingTop="3dip"
+                android:paddingRight="8dip"
+                android:paddingBottom="3dip"
+                android:scaleType="fitCenter"
+                android:layout_weight="0"
+                android:contentDescription="@string/one_page"
+                android:src="@drawable/my_glyphicons_two_page_one"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/nextTypeBootom"
+                android:layout_width="wrap_content"
+                android:layout_height="32dip"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="1"
+                android:background="@drawable/bg_border_white"
+                android:contentDescription="Scroll by pages or by screen"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:minWidth="120dip"
+                android:paddingLeft="8dip"
+                android:paddingRight="8dip"
+                android:singleLine="true"
+                android:text="@string/by_screans"
+                android:textAllCaps="true"
+                android:textColor="#ffffff"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- The seek bar, as the setting shows it, and the back button: the row stands while
+             either is there (SeekLine). Gravity end keeps the button at the end on its own. -->
+        <LinearLayout
+			android:id="@+id/seekLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="2dip"
+            android:paddingRight="2dip">
+
+            <LinearLayout
+                android:id="@+id/seekParts"
+                android:layout_width="0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/currentSeek"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="4dip"
+                    android:layout_weight="0"
+                    android:clickable="true"
+                    android:gravity="center"
+                    android:minEms="2"
+                    android:text="--"
+                    android:textColor="#ffffff"
+                    android:textSize="14sp"
+                    android:textStyle="normal" />
+
+                <SeekBar
+                    android:id="@+id/seekBar1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="2dip"
+                    android:layout_marginBottom="2dip"
+                    android:layout_weight="1"
+                    android:paddingTop="3dip"
+                    android:paddingBottom="3dip" />
+
+                <TextView
+                    android:id="@+id/maxSeek"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="4dip"
+                    android:layout_weight="0"
+                    android:clickable="true"
+                    android:gravity="center"
+                    android:minEms="2"
+                    android:text="--"
+                    android:textColor="#ffffff"
+                    android:textSize="14sp"
+                    android:textStyle="normal" />
+            </LinearLayout>
+
+            <!-- Back to where a link was followed from; shown only after one was -->
+            <ImageView
+                android:id="@+id/linkHistory"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_marginRight="2dip"
+                android:layout_weight="0"
+                android:contentDescription="@string/back"
+                android:src="@drawable/glyphicons_885_step_back"
+                android:visibility="visible" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/footerLastRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="2dip"
+            android:paddingRight="2dip"
+            android:paddingBottom="2dip">
+
+            <ImageView
+                android:id="@+id/autoScroll"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/automatic"
+                android:src="@drawable/glyphicons_439_video_play_empty" />
+
+            <ImageView
+                android:id="@+id/textToSpeach"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/text_to_speech"
+                android:src="@drawable/glyphicons_smileys_100_headphones" />
+
+            <ImageView
+                android:id="@+id/toPage"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:src="@drawable/glyphicons_37_file"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/modeName"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="4dip"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/mode_vertical"
+                android:textColor="#ffffff"
+                android:textSize="13sp"
+                android:textStyle="normal" />
+
+            <ImageView
+                android:id="@+id/bookMenu"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/menu"
+                android:src="@drawable/glyphicons_498_more_vertical" />
+
+            <ImageView
+                android:id="@+id/lockUnlock"
+                style="@style/buttonWhite"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_weight="0"
+                android:contentDescription="@string/block_page_movement_horizontally"
+                android:src="@drawable/glyphicons_217_lock" />
+        </LinearLayout>
+    </LinearLayout>
+
+</merge>

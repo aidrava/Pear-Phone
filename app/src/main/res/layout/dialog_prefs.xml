@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="1dip"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:background="@color/lt_grey_alpha" />
+
+            <TextView
+                android:id="@+id/moreSettings"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:lines="2"
+                android:singleLine="false"
+                android:text="@string/reading_settings" />
+
+            <View
+                android:tag="with_tint1"
+                android:id="@+id/moreSettingsDiv"
+                android:layout_width="1dip"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:background="@color/lt_grey_alpha" />
+
+            <TextView
+                android:id="@+id/performanceSettigns"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:lines="2"
+                android:singleLine="false"
+                android:text="@string/advanced_settings" />
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="1dip"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:background="@color/lt_grey_alpha" />
+
+            <TextView
+                android:id="@+id/statusBarSettings"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:lines="2"
+                android:singleLine="false"
+                android:text="@string/status_bar" />
+
+            <!-- Musician's mode only: its own settings -->
+            <View
+                android:tag="with_tint1"
+                android:id="@+id/musicianSettingsDiv"
+                android:layout_width="1dip"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:background="@color/lt_grey_alpha"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/musicianSettings"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:lines="2"
+                android:singleLine="false"
+                android:text="@string/mode_musician"
+                android:visibility="gone" />
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="1dip"
+                android:layout_height="match_parent"
+                android:layout_weight="0"
+                android:background="@color/lt_grey_alpha" />
+        </LinearLayout>
+
+        <View
+            android:tag="with_tint1"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="1dip"
+            android:background="@color/lt_grey_alpha" />
+
+        <LinearLayout
+            android:id="@+id/topPanelLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/onRecent"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:layout_weight="0"
+                android:background="@drawable/bg_border_ltgray"
+                android:contentDescription="@string/recent"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_422_book_library"
+                app:tint="@color/tint_gray"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/onPageFlip"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:layout_weight="0"
+                android:background="@drawable/bg_border_ltgray"
+                android:contentDescription="@string/recent"
+                android:padding="9dip"
+                android:src="@drawable/glyphicons_175_play"
+                app:tint="@color/tint_gray" />
+
+            <ImageView
+                android:id="@+id/bookCut"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:layout_weight="0"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_border_ltgray"
+                android:contentDescription="@string/preferences"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_588_book_open_text"
+                app:tint="@color/tint_gray"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/onRotate"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:layout_weight="0"
+                android:background="@drawable/bg_border_ltgray"
+                android:contentDescription="@string/recent"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_86_reload"
+                app:tint="@color/tint_gray"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/onBrightness"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="2dip"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_border_ltgray"
+                android:padding="6dip"
+                android:src="@drawable/glyphicons_232_sun"
+                app:tint="@color/tint_gray"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/onCrop"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_border_ltgray"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_94_crop"
+                app:tint="@color/tint_gray"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/onFullScreen"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_border_ltgray"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_216_fullscreen"
+                app:tint="@color/tint_gray" />
+
+            <ImageView
+                android:id="@+id/onTTS"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_border_ltgray"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_186_volume_up"
+                app:tint="@color/tint_gray"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/onPin"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_margin="2dip"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_border_ltgray"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_415_push_pin"
+                app:tint="@color/tint_gray"
+                android:visibility="gone" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/onScreenMode"
+            android:layout_width="match_parent"
+            android:minHeight="@dimen/wh_button_big"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_522_monitors"
+                app:tint="@color/tint_gray" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:text="@string/screen_orientation"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/screenOrientation"
+                style="@style/textLinkDropdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/orientation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/epubEngineRow"
+            android:layout_width="match_parent"
+            android:minHeight="@dimen/wh_button_big"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/epubEngineIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_670_dashboard"
+                app:tint="@color/tint_gray" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:text="@string/epub_engine"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/epubEngine"
+                style="@style/textLinkDropdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pdfEngineRow"
+            android:layout_width="match_parent"
+            android:minHeight="@dimen/wh_button_big"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/pdfEngineIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_670_dashboard"
+                app:tint="@color/tint_gray" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:text="@string/pdf_engine"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pdfEngine"
+                style="@style/textLinkDropdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- The choice stands beside its name, or under it when the two do not fit one line -->
+        <LinearLayout
+            android:id="@+id/annotationsSaveRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/annotationsSaveTop"
+                android:layout_width="match_parent"
+                android:minHeight="@dimen/wh_button_big"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:padding="5dip"
+                    android:src="@drawable/my_glyphicons_pen"
+                    app:tint="@color/tint_gray" />
+
+                <TextView
+                    android:id="@+id/annotationsSaveName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="4dip"
+                    android:layout_weight="1"
+                    android:text="@string/annotations_in_pdf"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/annotationsSave"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="4dip"
+                    android:singleLine="true" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:tag="with_tint1"
+            android:id="@+id/topPanelLineDiv"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="2dip"
+            android:background="@color/lt_grey_alpha" />
+
+        <CheckBox
+            android:id="@+id/isPreText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/formatted_text"
+            android:visibility="gone" />
+
+        <CheckBox
+            android:id="@+id/isLineBreaksText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/continuous_text"
+            android:visibility="gone" />
+
+        <CheckBox
+            android:id="@+id/isLineTitleBoldText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bold_headings"
+            android:visibility="gone" />
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <CheckBox
+                android:id="@+id/isCharacterEncoding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/text_encoding" />
+
+            <TextView
+                android:id="@+id/characterEncoding"
+                style="@style/textLinkDropdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dip"
+                android:layout_weight="0"
+                android:minWidth="50dip"
+                android:text="UTF-8" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/fontSizeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_106_text_height"
+                app:tint="@color/tint_gray" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/fontSizeSamle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/font_size"
+                    android:textStyle="bold" />
+
+                <com.foobnix.pdf.info.view.CustomSeek
+                    android:id="@+id/fontSizeSp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"></com.foobnix.pdf.info.view.CustomSeek>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fontNameSelectionLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_101_text"
+                app:tint="@color/tint_gray" />
+
+            <TextView
+                android:id="@+id/fontNamePreview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="0"
+                android:ems="4"
+                android:singleLine="true"
+                android:text="@string/font_name"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textFontName"
+                style="@style/textLinkDropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="TimesNewRoman"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/downloadFonts"
+                android:layout_width="@dimen/wh_button"
+                android:layout_height="@dimen/wh_button"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="4dip"
+                android:background="@drawable/bg_border_ltgray"
+                android:layout_weight="0"
+                android:padding="8dip"
+                android:contentDescription="@string/cd_download_more_fonts"
+                android:src="@drawable/glyphicons_399_import"
+                app:tint="@color/tint_red" />
+
+            <ImageView
+                android:id="@+id/moreFontSettings"
+                android:layout_width="@dimen/wh_button"
+                android:contentDescription="@string/settings"
+                android:layout_height="@dimen/wh_button"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="4dip"
+                android:layout_weight="0"
+                android:background="@drawable/bg_border_ltgray"
+                android:padding="8dip"
+                android:src="@drawable/glyphicons_140_adjust"
+                app:tint="@color/tint_gray" />
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:id="@+id/allBGConfig"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <View
+                android:tag="with_tint1"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="1dip"
+                android:layout_marginTop="1dip"
+                android:background="@color/lt_grey_alpha" />
+
+
+            <TextView
+                android:id="@+id/fontNamePreview2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="0"
+                android:singleLine="true"
+                android:text="@string/text_and_background_color"
+                android:textStyle="bold" />
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="4dip"
+                    android:background="@drawable/bg_border_ltgray">
+
+                    <TextView
+                        android:id="@+id/onDayColor"
+                        android:layout_weight="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/wh_button"
+                        android:background="#FFFFFF"
+                        android:gravity="center"
+                        android:paddingLeft="25dip"
+                        android:text="@string/day"
+                        android:textColor="#000000"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/onDayColorImage"
+                        android:tag="@string/no_tint"
+                        android:layout_width="@dimen/wh_button"
+                        android:layout_height="@dimen/wh_button"
+                        android:padding="6dip"
+                        android:src="@drawable/glyphicons_232_sun"
+                        app:tint="#000000" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="4dip"
+
+                    android:background="@drawable/bg_border_ltgray">
+
+                    <TextView
+                        android:layout_weight="1"
+                        android:id="@+id/onNigthColor"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/wh_button"
+                        android:background="#000000"
+                        android:gravity="center"
+                        android:paddingLeft="25dip"
+                        android:text="@string/nigth"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:tag="@string/no_tint"
+                        android:id="@+id/onNigthColorImage"
+                        android:layout_width="@dimen/wh_button"
+                        android:layout_height="@dimen/wh_button"
+                        android:padding="6dip"
+                        android:src="@drawable/glyphicons_231_moon"
+                        app:tint="#ffffff" />
+                </RelativeLayout>
+
+
+                <ImageView
+                    android:layout_marginRight="4dip"
+                    android:id="@+id/moreReadColorSettings"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginLeft="4dip"
+                    android:layout_weight="0"
+                    android:background="@drawable/bg_border_ltgray"
+                    android:padding="8dip"
+                    android:src="@drawable/glyphicons_140_adjust"
+                    app:tint="@color/tint_gray" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/preColors"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="2dip">
+
+
+
+                <TextView
+                    android:id="@+id/t1"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:gravity="center"
+                    android:text=" 1 "
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/t2"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_marginLeft="2dip"
+                    android:gravity="center"
+                    android:text=" 2 "
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/t3"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_marginLeft="2dip"
+                    android:gravity="center"
+                    android:text=" 3 "
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/ta"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:gravity="center"
+                    android:text=" A "
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tb"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_marginLeft="2dip"
+                    android:gravity="center"
+                    android:text=" B "
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tc"
+                    android:layout_width="@dimen/wh_button"
+                    android:layout_height="@dimen/wh_button"
+                    android:layout_marginLeft="2dip"
+                    android:gravity="center"
+                    android:text=" C "
+                    android:textStyle="bold" />
+
+
+            </LinearLayout>
+
+
+
+
+        </LinearLayout>
+
+        <View
+            android:tag="with_tint1"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="2dip"
+            android:background="@color/lt_grey_alpha" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dip"
+            android:clickable="true"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_232_sun"
+                app:tint="@color/tint_gray" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/brightness"
+                        android:textStyle="bold" />
+
+                    <CheckBox
+                        android:id="@+id/autoSettings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:layout_weight="0"
+                        android:text="@string/system_brightness" />
+                </LinearLayout>
+
+                <com.foobnix.pdf.info.view.CustomSeek
+                    android:id="@+id/customBrightness"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"></com.foobnix.pdf.info.view.CustomSeek>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/onKeyCode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dip"
+            android:clickable="true"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_94_crop"
+                app:tint="@color/tint_gray" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:layout_weight="1"
+                android:text="@string/crop_white_borders"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/isCropBorders"
+                android:layout_width="100dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:text="@string/yes" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:padding="5dip"
+                android:src="@drawable/glyphicons_77_headphones"
+                app:tint="@color/tint_gray" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <CheckBox
+                    android:id="@+id/isUseVolumeKeys"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/enable_volume_keys" />
+
+                <CheckBox
+                    android:id="@+id/isReverseKyes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/reverse_keys" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- The dictionary button stands beside the words, or under them when the two do not
+             fit one line: the words were squeezed a syllable a line on a narrow screen. -->
+        <LinearLayout
+            android:id="@+id/dictionaryRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/dictionaryTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0"
+                    android:padding="5dip"
+                    android:src="@drawable/glyphicons_580_translate"
+                    app:tint="@color/tint_gray" />
+
+                <CheckBox
+                    android:id="@+id/isRememberDictionary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/open_in_the_dictionary" />
+
+                <TextView
+                    android:id="@+id/selectedDictionaly"
+                    style="@style/textLinkDropdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="GoogleTranslate" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- The row takes the dialog's width and the button its words': in a row only as wide as
+             what is in it, a weighted button was squeezed and its name cut short. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/isEnableBlueFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_weight="0"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/onBlueFilter"
+                style="@style/textLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dip"
+                android:text="@string/bluelight_filter" />
+
+        </LinearLayout>
+
+        <!-- Putting the defaults back is offered by the dialog's own menu, in the head. -->
+
+        <TextView
+            android:id="@+id/textCustomizeFontBGColor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dip"
+            android:layout_marginTop="2dip"
+            android:text="@string/customize_font_background_colors"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+
+    </LinearLayout>
+
+</ScrollView>

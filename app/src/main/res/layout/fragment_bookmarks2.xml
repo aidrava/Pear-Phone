@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/topPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="14dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/allBookmarks"
+            android:layout_width="@dimen/wh_button_medium"
+            android:layout_height="@dimen/wh_button_medium"
+            android:layout_marginLeft="@dimen/dv"
+            android:layout_weight="0"
+            android:background="@drawable/bg_round_press"
+            android:contentDescription="@string/back"
+            android:padding="6dip"
+            android:src="@drawable/f7_chevron_left" />
+
+        <TextView
+            android:id="@+id/searchOld"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dip"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_search_in_bookmarks"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:padding="4dip"
+            android:singleLine="true"
+            android:text="@string/search"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/exportBookmarks"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_export"
+            android:drawablePadding="4dip"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:minWidth="100dip"
+            android:padding="4dip"
+            android:singleLine="true"
+            android:text="@string/export_bookmarks"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+
+        <TextView
+            android:id="@+id/favoritesName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/panel_title_padding"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:text="@string/bookmarks"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/importBookmarks"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="@string/cd_import"
+            android:drawablePadding="4dip"
+            android:ellipsize="end"
+            android:gravity="left"
+            android:minWidth="100dip"
+            android:padding="4dip"
+            android:singleLine="true"
+            android:text="@string/import_bookmarks"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+
+        <ImageView
+            android:id="@+id/onSettings"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/glyphicons_137_cogwheel" />
+
+        <ImageView
+            android:id="@+id/search"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:contentDescription="@string/search"
+            android:src="@drawable/glyphicons_28_search" />
+
+
+        <ImageView
+            android:id="@+id/onListGrid"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:contentDescription="@string/menu"
+            android:src="@drawable/my_glyphicons_114_paragraph_justify" />
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/bookmarksSearchContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="2dip"
+        android:layout_marginRight="2dip">
+
+        <EditText
+            android:id="@+id/bookmarksEditSearch"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/wh_button"
+            android:layout_centerVertical="true"
+            android:layout_margin="2dip"
+            android:background="@drawable/bg_search_edit"
+            android:ellipsize="end"
+            android:hint="@string/filter"
+            android:paddingLeft="5dip"
+            android:paddingTop="5dip"
+            android:paddingRight="25dip"
+            android:paddingBottom="5dip"
+            android:singleLine="true"></EditText>
+
+        <ImageView
+            android:id="@+id/bookmarksClearFilter"
+            android:layout_width="@dimen/wh_button_small"
+            android:contentDescription="@string/clear_all"
+            android:layout_height="@dimen/wh_button_small"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_weight="0"
+            android:background="@drawable/bg_round_press"
+            android:clickable="true"
+            android:padding="8dip"
+            android:src="@drawable/glyphicons_599_menu_close"
+            android:tint="@color/tint_gray" />
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        />
+
+</LinearLayout>

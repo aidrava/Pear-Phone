@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <style name="StyledIndicatorsWhite" parent="Theme.AppCompat.Light">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="colorAccent">#007AFF</item>
+        <item name="colorControlActivated">#007AFF</item>
+        <item name="android:colorAccent">#007AFF</item>
+        <item name="android:colorControlActivated">#007AFF</item>
+        <item name="android:textColorLink">#007AFF</item>
+        <item name="android:colorBackgroundFloating">#FFFFFF</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:popupMenuStyle">@style/PopupMenuRound</item>
+        <item name="android:actionOverflowMenuStyle">@style/PopupMenuRoundOverflow</item>
+        <item name="android:listPopupWindowStyle">@style/ListPopupWindowRound</item>
+        <item name="android:dropDownSpinnerStyle">@style/SpinnerPopupRound</item>
+        <item name="popupMenuStyle">@style/PopupMenuRoundCompat</item>
+        <item name="actionOverflowMenuStyle">@style/PopupMenuRoundCompatOverflow</item>
+        <item name="listPopupWindowStyle">@style/ListPopupWindowRoundCompat</item>
+        <item name="android:alertDialogTheme">@style/DialogRoundLight</item>
+    </style>
+
+    <style name="StyledIndicatorsBlack" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="colorAccent">#0A84FF</item>
+        <item name="colorControlActivated">#0A84FF</item>
+        <item name="android:colorAccent">#0A84FF</item>
+        <item name="android:colorControlActivated">#0A84FF</item>
+        <item name="android:textColorLink">#0A84FF</item>
+        <item name="android:colorBackgroundFloating">#1C1C1E</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:popupMenuStyle">@style/PopupMenuRound</item>
+        <item name="android:actionOverflowMenuStyle">@style/PopupMenuRoundOverflow</item>
+        <item name="android:listPopupWindowStyle">@style/ListPopupWindowRound</item>
+        <item name="android:dropDownSpinnerStyle">@style/SpinnerPopupRound</item>
+        <item name="popupMenuStyle">@style/PopupMenuRoundCompat</item>
+        <item name="actionOverflowMenuStyle">@style/PopupMenuRoundCompatOverflow</item>
+        <item name="listPopupWindowStyle">@style/ListPopupWindowRoundCompat</item>
+        <item name="android:alertDialogTheme">@style/DialogRoundDark</item>
+    </style>
+
+</resources>

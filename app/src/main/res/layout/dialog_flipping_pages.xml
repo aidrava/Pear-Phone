@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:myseek="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
+
+    <TextView
+        android:layout_marginLeft="10dip"
+        android:id="@+id/textView1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/interval_sec_" />
+
+    <com.foobnix.pdf.info.view.CustomSeek
+        android:id="@+id/flippingInterval"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dip"
+        myseek:text="" >
+    </com.foobnix.pdf.info.view.CustomSeek>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="180dip"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:text="@string/page_effect"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pageEffect"
+            style="@style/textLinkDropdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/page_effect_none" />
+    </LinearLayout>
+    
+    <CheckBox
+        android:id="@+id/isShowToolBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/show_bottom_panel" />
+    
+    <CheckBox
+        android:id="@+id/isLoopAutoplay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/cyclic_scrolling_return_to_1_page_" />
+    
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dip"
+        android:gravity="center_horizontal" >
+
+        <!-- Set as links rather than as framed buttons: the dialog draws them as rings in
+             the accent, the way every other button in the settings is drawn. -->
+        <TextView
+            android:id="@+id/flippingStop"
+            style="@style/textLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/to_stop"
+            android:textAllCaps="true" />
+
+        <TextView
+            android:id="@+id/flippingStart"
+            style="@style/textLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/start"
+            android:textAllCaps="true" />
+    </LinearLayout>
+
+</LinearLayout>

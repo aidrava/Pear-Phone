@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/panelRecent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="20dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp">
+
+
+        <TextView
+            android:id="@+id/favoritesName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@string/favorite"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- Tags and playlists open the same dialogs they always did, but as marks in the
+             round the rest of the bar is drawn in, rather than as underlined words. -->
+        <ImageView
+            android:id="@+id/onTags"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:padding="5dip"
+            android:contentDescription="@string/tags"
+            android:src="@drawable/glyphicons_67_tags" />
+
+        <ImageView
+            android:id="@+id/onPlaylists"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:padding="5dip"
+            android:contentDescription="@string/playlists"
+            android:src="@drawable/glyphicons_160_playlist" />
+
+        <TextView
+            android:id="@+id/clearAllRecent"
+            style="@style/textLinkWhite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_clear_all"
+            android:text="@string/clear_all"
+            android:visibility="gone" />
+
+
+        <ImageView
+            android:id="@+id/onShowMenu"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:padding="4dip"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/glyphicons_25_eye" />
+
+        <ImageView
+            android:id="@+id/onSort"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:contentDescription="@string/cd_sort_order"
+            android:src="@drawable/glyphicons_476_sort_attributes" />
+
+        <ImageView
+            android:id="@+id/sortOrder"
+            android:layout_width="@dimen/wh_button_small"
+            android:layout_height="@dimen/wh_button_small"
+            android:layout_weight="0"
+            android:background="@drawable/bg_round_press"
+            android:clickable="true"
+            android:contentDescription="@string/cd_sort_order"
+            android:padding="4dip"
+            android:src="@drawable/glyphicons_222_chevron_up"
+            android:tint="@color/white" />
+
+        <ImageView
+            android:id="@+id/onListGrid"
+            style="@style/buttonTop"
+            android:layout_width="@dimen/wh_button"
+            android:layout_height="@dimen/wh_button"
+            android:layout_weight="0"
+            android:contentDescription="@string/menu"
+            android:src="@drawable/my_glyphicons_114_paragraph_justify" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"></androidx.recyclerview.widget.RecyclerView>
+
+</LinearLayout>
